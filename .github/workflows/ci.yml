@@ -23,3 +23,7 @@ jobs:
         env:
           NEXT_PUBLIC_APP_MODE: demo
           NEXT_PUBLIC_APP_URL: http://localhost:3000
+      - run: node ./node_modules/@opennextjs/cloudflare/dist/cli/index.js build --skipNextBuild
+        env:
+          NEXT_PUBLIC_APP_MODE: demo
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
