@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #0f3d5e;
+  --brand-accent: #d97706;
+  --brand-surface: #f8fafc;
+  --brand-ink: #0f172a;
+}
+
+body {
+  background-color: var(--brand-surface);
+  color: var(--brand-ink);
+}
