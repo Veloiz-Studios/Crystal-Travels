@@ -12,14 +12,21 @@ export default async function FleetPage() {
   const vehicles = await getPublicVehicles();
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-14 sm:px-6 lg:px-8">
-      <SectionHeading
-        eyebrow="Our Fleet"
-        title="Vehicle Categories & Capacity"
-        description="Select a preferred vehicle category when submitting your request. Specific vehicle and driver assignments are confirmed manually by our operations team."
-      />
+    <div>
+      <section className="border-b border-[#E5DFD0] bg-[#F2EDE2]/65">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <SectionHeading
+            as="h1"
+            eyebrow="Our Fleet"
+            title="Vehicle Categories & Capacity"
+            description="Select a preferred vehicle category when submitting your request. Specific vehicle and driver assignments are confirmed manually by our operations team."
+          />
+        </div>
+      </section>
 
-      <FleetCatalog vehicles={vehicles} />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <FleetCatalog vehicles={vehicles} />
+      </div>
     </div>
   );
 }

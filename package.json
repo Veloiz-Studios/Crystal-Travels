@@ -14,6 +14,8 @@
     "cf:build": "node ./node_modules/@opennextjs/cloudflare/dist/cli/index.js build"
   },
   "dependencies": {
+    "@fontsource/dm-serif-display": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@hookform/resolvers": "^5.0.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",

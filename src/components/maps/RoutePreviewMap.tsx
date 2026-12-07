@@ -75,7 +75,7 @@ export function RoutePreviewMap({
         }
 
         if (destCoords) {
-          new mapboxgl.Marker({ color: '#d97706' })
+          new mapboxgl.Marker({ color: '#C87A19' })
             .setLngLat([destCoords.lng, destCoords.lat])
             .addTo(map);
         }
@@ -99,7 +99,7 @@ export function RoutePreviewMap({
               type: 'line',
               source: 'route-preview',
               layout: { 'line-join': 'round', 'line-cap': 'round' },
-              paint: { 'line-color': '#0c2d48', 'line-width': 4, 'line-opacity': 0.85 },
+              paint: { 'line-color': '#0B1F33', 'line-width': 4, 'line-opacity': 0.85 },
             });
           } catch {
             // Ignore malformed geometry
@@ -126,65 +126,85 @@ export function RoutePreviewMap({
   }, [mapboxToken, pickupCoords, destCoords, geometryGeoJson]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="overflow-hidden border border-[#E5DFD0] bg-white">
       {mapboxToken ? (
         <div
           ref={mapContainerRef}
-          className="h-64 w-full bg-slate-100"
+          className="h-64 w-full bg-[#F2EDE2]"
           aria-label="Interactive route preview map"
         />
       ) : (
-        <div className="flex flex-col justify-between gap-4 bg-gradient-to-br from-slate-50 via-sky-50/70 to-amber-50/50 p-5">
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
-              <Route className="h-4 w-4 text-amber-600" aria-hidden="true" />
-              Route Preview
+        <div
+          className="flex flex-col justify-between gap-4 bg-[#F2EDE2] p-5"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(11,31,51,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,31,51,0.04) 1px, transparent 1px)',
+            backgroundSize: '20px 20px',
+          }}
+        >
+          <div className="flex items-center justify-between border-b border-[#E5DFD0] pb-3">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111827]">
+              <Route className="h-3.5 w-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
+              Route Ledger
             </span>
-            <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 shadow-sm">
-              Mapbox GL ready
+            <span className="rounded-sm border border-[#E5DFD0] bg-[#FAF8F3] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
+              Mapbox Ready
             </span>
           </div>
 
-          <div className="space-y-2.5 text-xs text-slate-700">
-            <div className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-              <span>
-                <strong>Pickup:</strong> {pickupLabel || 'Select or enter pickup location'}
-              </span>
+          <div className="space-y-3 text-xs text-[#111827]">
+            <div className="flex items-start gap-2.5">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
+                  Origin
+                </span>
+                <span className="font-medium">
+                  {pickupLabel || 'Select or enter pickup location'}
+                </span>
+              </div>
             </div>
-            <div className="flex items-start gap-2">
-              <Navigation className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
-              <span>
-                <strong>Destination:</strong> {destLabel || 'Select or enter destination'}
-              </span>
+            <div className="flex items-start gap-2.5">
+              <Navigation
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)]"
+                aria-hidden="true"
+              />
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
+                  Destination
+                </span>
+                <span className="font-medium">
+                  {destLabel || 'Select or enter destination'}
+                </span>
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      <div className="border-t border-slate-200 bg-slate-50 px-5 py-3.5 text-xs">
+      <div className="border-t border-[#E5DFD0] bg-[#FAF8F3] px-5 py-3.5 text-xs">
         {distanceMeters != null && durationSeconds != null ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-4 font-semibold text-slate-800">
+            <div className="tabular-nums flex flex-wrap items-center gap-4 font-semibold text-[#111827]">
               <span className="inline-flex items-center gap-1.5">
-                <Route className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" />
-                Est. Distance: {formatDistance(distanceMeters)}
+                <Route className="h-3.5 w-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
+                Est. {formatDistance(distanceMeters)}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" />
-                Est. Duration: {formatDuration(durationSeconds)}
+                <Clock className="h-3.5 w-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
+                Est. {formatDuration(durationSeconds)}
               </span>
             </div>
-            <span className="text-[11px] text-slate-500">
-              Estimates only — final fare confirmed manually.
+            <span className="text-[11px] text-[#525866]">
+              Estimates only — final INR fare confirmed manually.
             </span>
           </div>
         ) : routeUnavailable ? (
-          <p className="text-slate-600">
+          <p className="text-[#525866]">
             Route estimate temporarily unavailable. You can still submit your request normally.
           </p>
         ) : (
-          <p className="text-slate-500">
+          <p className="text-[#525866]">
             Select suggestions for both pickup and destination to preview estimated distance &amp;
             travel time.
           </p>

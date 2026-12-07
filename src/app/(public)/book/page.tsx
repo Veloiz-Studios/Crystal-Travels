@@ -16,6 +16,8 @@ interface BookPageProps {
     vehicleCategory?: string;
     service?: string;
     package?: string;
+    pickupAddress?: string;
+    destAddress?: string;
   }>;
 }
 
@@ -34,20 +36,29 @@ export default async function BookPage({ searchParams }: BookPageProps) {
       : undefined;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
-      <SectionHeading
-        eyebrow="Request a Trip"
-        title="Book a Ride"
-        description="Enter your trip schedule, pickup, and destination. Our team will verify availability and discuss your INR fare directly."
-      />
+    <div>
+      <section className="border-b border-[#E5DFD0] bg-[#F2EDE2]/65">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <SectionHeading
+            as="h1"
+            eyebrow="Request a Trip"
+            title="Book a Ride"
+            description="Enter your trip schedule, pickup, and destination. Our Bhawani Peth desk will verify availability and discuss your INR fare directly."
+          />
+        </div>
+      </section>
 
-      <BookingRequestForm
-        tripTypes={settings.tripTypes}
-        vehicleCategories={categories}
-        initialTripType={query.tripType}
-        initialVehicleCategory={query.vehicleCategory}
-        initialNotes={initialNotes}
-      />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <BookingRequestForm
+          tripTypes={settings.tripTypes}
+          vehicleCategories={categories}
+          initialTripType={query.tripType}
+          initialVehicleCategory={query.vehicleCategory}
+          initialPickup={query.pickupAddress}
+          initialDest={query.destAddress}
+          initialNotes={initialNotes}
+        />
+      </div>
     </div>
   );
 }
