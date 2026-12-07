@@ -3,6 +3,20 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('server-only', () => ({}));
 
 import { MockMapProvider } from '@/integrations/maps/mock';
+import { getMapProvider } from '@/integrations/maps';
+
+describe('getMapProvider', () => {
+  it('selects MapboxMapProvider when only NEXT_PUBLIC_MAPBOX_PUBLIC_TOKEN is set', () => {
+    vi.stubEnv('MAPS_PROVIDER', 'mapbox');
+    vi.stubEnv('MAPBOX_SERVER_ACCESS_TOKEN', '');
+    vi.stubEnv('NEXT_PUBLIC_MAPBOX_PUBLIC_TOKEN', 'pk.test-public-token');
+
+    const selected = getMapProvider();
+    expect(selected.name).toBe('mapbox');
+
+    vi.unstubAllEnvs();
+  });
+});
 
 describe('MockMapProvider (fallback)', () => {
   const provider = new MockMapProvider();
