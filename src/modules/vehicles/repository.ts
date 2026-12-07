@@ -21,7 +21,7 @@ export const PLACEHOLDER_VEHICLES: PublicVehicleItem[] = [
   },
   {
     id: 'veh-sedan',
-    name: 'Sedan (4–5 Seater)',
+    name: 'Sedan (4-Seater)',
     category: 'SEDAN',
     seats: 4,
     luggageCapacity: '2–3 bags',

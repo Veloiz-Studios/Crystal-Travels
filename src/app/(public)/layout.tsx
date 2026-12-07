@@ -14,12 +14,19 @@ export default async function PublicLayout({
   const settings = await getPublicSiteSettings();
 
   const brandVars = {
-    '--brand-primary': settings.brandTokens.primaryColor,
-    '--brand-accent': settings.brandTokens.accentColor,
+    '--brand-primary': settings.brandTokens.primaryColor || '#0B1F33',
+    '--brand-accent': settings.brandTokens.accentColor || '#C87A19',
+    '--brand-accent-text': '#9A5B0F',
+    '--brand-surface': '#FAF8F3',
+    '--brand-sandstone': '#F2EDE2',
+    '--brand-border': '#E5DFD0',
   } as CSSProperties;
 
   return (
-    <div style={brandVars} className="flex min-h-screen flex-col">
+    <div
+      style={brandVars}
+      className="flex min-h-screen flex-col bg-[#FAF8F3] text-[#111827]"
+    >
       <DemoBanner
         appMode={env.NEXT_PUBLIC_APP_MODE}
         isPlaceholder={settings.publicProfile.isPlaceholder}

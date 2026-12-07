@@ -3,6 +3,7 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   align?: 'left' | 'center';
+  as?: 'h1' | 'h2';
 }
 
 export function SectionHeading({
@@ -10,19 +11,41 @@ export function SectionHeading({
   title,
   description,
   align = 'left',
+  as = 'h2',
 }: SectionHeadingProps) {
-  const alignment = align === 'center' ? 'mx-auto text-center' : 'text-left';
+  const isCentered = align === 'center';
+  const HeadingTag = as;
 
   return (
-    <div className={`max-w-2xl space-y-2.5 ${alignment}`}>
-      <p
-        className="text-xs font-bold uppercase tracking-widest"
-        style={{ color: 'var(--brand-accent)' }}
+    <div className={`max-w-2xl space-y-3 ${isCentered ? 'mx-auto text-center' : 'text-left'}`}>
+      <div
+        className={`flex items-center gap-3 ${isCentered ? 'justify-center' : 'justify-start'}`}
       >
-        {eyebrow}
-      </p>
-      <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h2>
-      {description && <p className="text-base leading-relaxed text-slate-600">{description}</p>}
+        <span
+          className="h-px w-6 shrink-0"
+          style={{ backgroundColor: 'var(--brand-accent)' }}
+          aria-hidden="true"
+        />
+        <p
+          className="text-[11px] font-semibold uppercase tracking-[0.2em]"
+          style={{ color: 'var(--brand-accent-text, #9A5B0F)' }}
+        >
+          {eyebrow}
+        </p>
+        {isCentered && (
+          <span
+            className="h-px w-6 shrink-0"
+            style={{ backgroundColor: 'var(--brand-accent)' }}
+            aria-hidden="true"
+          />
+        )}
+      </div>
+      <HeadingTag className="font-display text-3xl tracking-tight text-[#111827] sm:text-4xl">
+        {title}
+      </HeadingTag>
+      {description && (
+        <p className="text-sm leading-relaxed text-[#525866] sm:text-base">{description}</p>
+      )}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ImageIcon } from 'lucide-react';
+import { Camera } from 'lucide-react';
 import type { PublicGalleryItem } from '@/modules/gallery/types';
 
 interface GalleryGridProps {
@@ -18,7 +18,11 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter gallery by category">
+      <div
+        className="flex flex-wrap gap-2 border-b border-[#E5DFD0] pb-5"
+        role="group"
+        aria-label="Filter gallery by category"
+      >
         {CATEGORIES.map((cat) => {
           const active = cat === selected;
           return (
@@ -26,10 +30,11 @@ export function GalleryGrid({ items }: GalleryGridProps) {
               key={cat}
               type="button"
               onClick={() => setSelected(cat)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+              aria-pressed={active}
+              className={`rounded-sm px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition ${
                 active
-                  ? 'text-white shadow-sm'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'text-white'
+                  : 'border border-[#E5DFD0] bg-white text-[#525866] hover:border-[#C87A19]/50 hover:text-[#111827]'
               }`}
               style={active ? { backgroundColor: 'var(--brand-primary)' } : undefined}
             >
@@ -40,13 +45,15 @@ export function GalleryGrid({ items }: GalleryGridProps) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-          <ImageIcon className="h-10 w-10 text-slate-400" aria-hidden="true" />
-          <div className="max-w-md space-y-1">
-            <p className="text-base font-semibold text-slate-900">
+        <div className="flex flex-col items-center justify-center gap-4 border border-dashed border-[#D7CFC0] bg-white px-6 py-16 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-sm border border-[#E5DFD0] bg-[#F2EDE2] text-[var(--brand-accent)]">
+            <Camera className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div className="max-w-md space-y-1.5">
+            <p className="font-display text-xl text-[#111827]">
               Verified Business Photos Coming Soon
             </p>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm leading-relaxed text-[#525866]">
               Only authentic vehicle, tour, and business photographs supplied and approved by
               Crystal Tours &amp; Travels will be published here.
             </p>
@@ -57,9 +64,9 @@ export function GalleryGrid({ items }: GalleryGridProps) {
           {filtered.map((item) => (
             <figure
               key={item.id}
-              className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+              className="overflow-hidden border border-[#E5DFD0] bg-white"
             >
-              <div className="aspect-[4/3] bg-slate-100">
+              <div className="aspect-[4/3] bg-[#F2EDE2]">
                 {item.imageUrl ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
@@ -68,13 +75,15 @@ export function GalleryGrid({ items }: GalleryGridProps) {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-slate-400">
-                    <ImageIcon className="h-8 w-8" aria-hidden="true" />
+                  <div className="flex h-full items-center justify-center text-[#525866]">
+                    <Camera className="h-8 w-8" aria-hidden="true" />
                   </div>
                 )}
               </div>
               {item.caption && (
-                <figcaption className="p-4 text-sm text-slate-700">{item.caption}</figcaption>
+                <figcaption className="border-t border-[#E5DFD0] p-4 text-sm text-[#111827]">
+                  {item.caption}
+                </figcaption>
               )}
             </figure>
           ))}

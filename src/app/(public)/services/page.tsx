@@ -26,52 +26,69 @@ export default async function ServicesPage() {
   const services = await getPublishedServices();
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-4 py-14 sm:px-6 lg:px-8">
-      <SectionHeading
-        eyebrow="Services"
-        title="Cab & Travel Services"
-        description="Services listed below are configurable from the admin CMS so only owner-approved offerings appear publicly."
-      />
-
-      {services.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-600">
-          Services will be listed here once confirmed by the business owner.
+    <div>
+      <section className="border-b border-[#E5DFD0] bg-[#F2EDE2]/65">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <SectionHeading
+            as="h1"
+            eyebrow="Services"
+            title="Cab & Travel Services"
+            description="Services listed below are configurable from the admin CMS so only owner-approved offerings appear publicly."
+          />
         </div>
-      ) : (
-        <div className="grid gap-6 md:grid-cols-2">
-          {services.map((service) => (
-            <article
-              key={service.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-              <div className="space-y-3">
-                <span
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-white"
-                  style={{ backgroundColor: 'var(--brand-primary)' }}
-                >
-                  <ServiceIcon name={service.iconName} />
-                </span>
-                <h2 className="text-xl font-bold text-slate-900">{service.name}</h2>
-                {service.shortDescription && (
-                  <p className="text-sm font-medium text-slate-700">{service.shortDescription}</p>
-                )}
-                {service.description && (
-                  <p className="text-sm leading-relaxed text-slate-600">{service.description}</p>
-                )}
-              </div>
+      </section>
 
-              <div className="mt-6 border-t border-slate-100 pt-4">
-                <Link
-                  href={`/book?service=${encodeURIComponent(service.slug)}`}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:underline"
-                >
-                  Request This Service <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        {services.length === 0 ? (
+          <div className="border border-dashed border-[#D7CFC0] bg-white p-12 text-center text-sm text-[#525866]">
+            Services will be listed here once confirmed by the business owner.
+          </div>
+        ) : (
+          <div className="divide-y divide-[#E5DFD0] border border-[#E5DFD0] bg-white">
+            {services.map((service, index) => (
+              <article
+                key={service.id}
+                className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
+              >
+                <div className="flex items-center gap-4 lg:col-span-4">
+                  <span className="tabular-nums font-display text-3xl text-[var(--brand-accent-text)]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-white"
+                    style={{ backgroundColor: 'var(--brand-primary)' }}
+                  >
+                    <ServiceIcon name={service.iconName} />
+                  </span>
+                  <h2 className="font-display text-2xl text-[#111827]">{service.name}</h2>
+                </div>
+
+                <div className="space-y-1.5 lg:col-span-5">
+                  {service.shortDescription && (
+                    <p className="text-sm font-semibold text-[#111827]">
+                      {service.shortDescription}
+                    </p>
+                  )}
+                  {service.description && (
+                    <p className="text-sm leading-relaxed text-[#525866]">{service.description}</p>
+                  )}
+                </div>
+
+                <div className="lg:col-span-3 lg:text-right">
+                  <Link
+                    href={`/book?service=${encodeURIComponent(service.slug)}`}
+                    className="inline-flex items-center gap-2 rounded-sm px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:opacity-92"
+                    style={{ backgroundColor: 'var(--brand-primary)' }}
+                  >
+                    <span>Request Service</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#F4B860]" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
