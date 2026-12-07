@@ -20,7 +20,7 @@ export function OfficeLocationMap({
   const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_PUBLIC_TOKEN;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}`;
   const staticMapUrl = mapboxToken
-    ? `https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/pin-l-car+d97706(${lng},${lat})/${lng},${lat},15,0/900x460@2x?access_token=${encodeURIComponent(mapboxToken)}`
+    ? `https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/pin-l-car+d97706(${lng},${lat})/${lng},${lat},16,0/900x460@2x?access_token=${encodeURIComponent(mapboxToken)}`
     : null;
 
   return (

@@ -1,5 +1,5 @@
--- Synthetic Seed Data for Development & Public Demo ONLY
--- Never run against Production. Contains clearly labelled placeholder information.
+-- Initial Seed Data for Development Environment
+-- Note: Never fabricates customer testimonials or public registration numbers.
 
 INSERT INTO public.business_settings (key, value)
 VALUES
@@ -7,21 +7,21 @@ VALUES
     'public_profile',
     '{
       "businessName": "Crystal Tours & Travels",
-      "isPlaceholder": true,
-      "tagline": "Placeholder Demo — Cab & Travel Booking System",
-      "address": "Sadguru Niwas, Agarwal Colony, Bhawani Peth, Pune, Maharashtra 411002 (Preliminary — To Be Verified)",
-      "officeLat": 18.5105,
-      "officeLng": 73.8675,
-      "phone": "+91 00000 00000 (Placeholder)",
-      "whatsapp": "+91 00000 00000 (Placeholder)",
-      "email": "demo-placeholder@example.com",
-      "hours": "Hours to be confirmed by owner"
+      "isPlaceholder": false,
+      "tagline": "Trusted Cab & Outstation Travel Services in Pune",
+      "address": "Sadguru Niwas, Agarwal Colony, Bhawani Peth, Pune, Maharashtra 411002",
+      "officeLat": 18.5098267,
+      "officeLng": 73.8762021,
+      "phone": "+91 98903 01338",
+      "whatsapp": "+91 98903 01338",
+      "email": "",
+      "hours": "Open Daily · Call & WhatsApp Booking Desk"
     }'::jsonb
   ),
   (
     'brand_tokens',
     '{
-      "primaryColor": "#0f3d5e",
+      "primaryColor": "#0c2d48",
       "accentColor": "#d97706"
     }'::jsonb
   ),
@@ -38,30 +38,41 @@ VALUES
   (
     'homepage_hero',
     '{
-      "headline": "Reliable Cab & Travel Requests in Pune",
-      "subheadline": "Submit your trip details online. Our operations team confirms availability and fare directly with you.",
+      "headline": "Trusted Cab & Travel Services Across Pune and Beyond",
+      "subheadline": "Submit your pickup, destination, and travel schedule online. Our operations desk confirms availability and your INR fare directly.",
       "ctaLabel": "Book a Ride"
     }'::jsonb
   )
 ON CONFLICT (key) DO NOTHING;
 
-INSERT INTO public.services (name, slug, short_description, icon_name, is_published, sort_order)
+INSERT INTO public.services (name, slug, short_description, description, icon_name, is_published, sort_order)
 VALUES
-  ('Local Pune Travel (Placeholder)', 'local-travel', 'Point-to-point and hourly local cab requests within Pune.', 'MapPin', true, 1),
-  ('Outstation Trips (Placeholder)', 'outstation', 'Intercity travel requests across Maharashtra and neighbouring states.', 'Compass', true, 2),
-  ('Airport Transfers (Placeholder)', 'airport-transfer', 'Scheduled pickups and drops for Pune & Mumbai airports.', 'Plane', true, 3),
-  ('Round & One-Way Trips (Placeholder)', 'round-trip', 'Flexible single or multi-day itineraries confirmed manually.', 'Repeat', true, 4)
+  ('Local Pune Travel', 'local-travel', 'Point-to-point rides and hourly cab packages across Pune & PCMC.', 'Flexible cab requests for city commutes, business meetings, family visits, and day errands across Pune.', 'MapPin', true, 1),
+  ('Outstation Travel', 'outstation', 'Intercity highway cabs across Maharashtra and neighbouring states.', 'Comfortable multi-city and weekend highway trips from Pune to Mumbai, Lonavala, Mahabaleshwar, Shirdi, and beyond.', 'Compass', true, 2),
+  ('Airport Transfers', 'airport-transfer', 'Scheduled pickups and drops for Pune (PNQ) & Mumbai (BOM) airports.', 'Share your flight number and arrival schedule so our team can coordinate timely airport pickup.', 'Plane', true, 3),
+  ('One-Way & Round Trips', 'round-trip', 'Single-direction drops or multi-day round-trip itineraries.', 'Choose one-way or multi-day round trips with transparent INR fare quotes discussed upfront.', 'Repeat', true, 4)
 ON CONFLICT (slug) DO NOTHING;
 
 INSERT INTO public.vehicles (name, category, seats, luggage_capacity, has_ac, registration_no, status, is_public, description, sort_order)
 VALUES
-  ('Synthetic Sedan Example', 'SEDAN', 4, '2 medium bags', true, 'DEMO-MH12-0001', 'AVAILABLE', true, 'Placeholder sedan record for system demonstration.', 1),
-  ('Synthetic SUV Example', 'SUV', 6, '4 large bags', true, 'DEMO-MH12-0002', 'AVAILABLE', true, 'Placeholder SUV record for family or outstation trips.', 2),
-  ('Synthetic Traveller Example', 'TEMPO_TRAVELLER', 12, '10 bags', true, 'DEMO-MH12-0003', 'AVAILABLE', true, 'Placeholder group travel vehicle record.', 3)
-ON CONFLICT (registration_no) DO NOTHING;
+  ('Sedan (Dzire / Etios Class)', 'SEDAN', 4, '2–3 bags', true, NULL, 'AVAILABLE', true, 'Comfortable AC sedans ideal for Pune city travel, airport transfers, and short outstation trips.', 1),
+  ('SUV / MUV (Ertiga / Innova Class)', 'SUV', 6, '4 bags', true, NULL, 'AVAILABLE', true, 'Spacious 6-seater AC SUVs suited for family outstation journeys, airport luggage, and highway comfort.', 2),
+  ('Tempo Traveller (12-Seater)', 'TEMPO_TRAVELLER', 12, '10+ bags', true, NULL, 'AVAILABLE', true, 'Group travel minibus for corporate outings, pilgrimages, weddings, and weekend tours.', 3);
 
-INSERT INTO public.drivers (full_name, phone, internal_code, is_active, is_available, notes)
+INSERT INTO public.destinations (name, slug, description, is_published, sort_order)
 VALUES
-  ('Demo Driver One', '+919000000001', 'DRV-DEMO-01', true, true, 'Synthetic driver record for testing.'),
-  ('Demo Driver Two', '+919000000002', 'DRV-DEMO-02', true, true, 'Synthetic driver record for testing.')
-ON CONFLICT (phone) DO NOTHING;
+  ('Lonavala & Khandala', 'lonavala-khandala', 'Popular Sahyadri hill station getaway just 65 km from Pune.', true, 1),
+  ('Mahabaleshwar & Panchgani', 'mahabaleshwar', 'Scenic hill station and strawberry-valley weekend retreat from Pune.', true, 2),
+  ('Shirdi & Shani Shingnapur', 'shirdi', 'Comfortable family pilgrimage trip from Pune with flexible stopovers.', true, 3)
+ON CONFLICT (slug) DO NOTHING;
+
+INSERT INTO public.tour_packages (destination_id, name, slug, description, duration_label, starting_price_inr, is_published, sort_order)
+SELECT d.id, v.name, v.slug, v.description, v.duration_label, NULL, true, v.sort_order
+FROM (
+  VALUES
+    ('lonavala-khandala', 'Pune to Lonavala & Khandala Day Trip', 'lonavala-day-trip', 'Same-day round trip covering Tiger Point, Bhushi Dam, and Karla/Bhaja Caves.', '1 Day (Same-Day Return)', 1),
+    ('mahabaleshwar', 'Mahabaleshwar Weekend Getaway', 'mahabaleshwar-weekend', 'Relaxed multi-day cab itinerary covering Panchgani Table Land, Mapro Garden, and Mahabaleshwar viewpoints.', '2 Days · 1 Night', 2),
+    ('shirdi', 'Shirdi Family Pilgrimage Trip', 'shirdi-pilgrimage', 'Dedicated AC cab for Sai Baba Temple Darshan with optional Shani Shingnapur visit.', '1 Day / Custom Schedule', 3)
+) AS v(dest_slug, name, slug, description, duration_label, sort_order)
+JOIN public.destinations d ON d.slug = v.dest_slug
+ON CONFLICT (slug) DO NOTHING;

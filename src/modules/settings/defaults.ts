@@ -3,16 +3,15 @@ import type { PublicSiteSettings } from './types';
 export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
   publicProfile: {
     businessName: 'Crystal Tours & Travels',
-    isPlaceholder: true,
-    tagline: 'Reliable Cab & Travel Requests in Pune (Demo Placeholder)',
-    address:
-      'Sadguru Niwas, Agarwal Colony, Bhawani Peth, Pune, Maharashtra 411002 (Preliminary — To Be Verified by Owner)',
-    officeLat: 18.5089,
-    officeLng: 73.8686,
-    phone: '+91 00000 00000 (Placeholder)',
-    whatsapp: '+91 00000 00000 (Placeholder)',
-    email: 'placeholder-contact@example.com',
-    hours: 'Operating hours to be confirmed by owner',
+    isPlaceholder: false,
+    tagline: 'Trusted Cab & Outstation Travel Services in Pune',
+    address: 'Sadguru Niwas, Agarwal Colony, Bhawani Peth, Pune, Maharashtra 411002',
+    officeLat: 18.5098267,
+    officeLng: 73.8762021,
+    phone: '+91 98903 01338',
+    whatsapp: '+91 98903 01338',
+    email: '',
+    hours: 'Open Daily · Call & WhatsApp Booking Desk',
   },
   brandTokens: {
     primaryColor: '#0c2d48',
@@ -26,16 +25,16 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
     { code: 'OUTSTATION', label: 'Outstation Travel', enabled: true },
   ],
   homepageHero: {
-    headline: 'Trusted Cab & Travel Requests Across Pune and Beyond',
+    headline: 'Trusted Cab & Travel Services Across Pune and Beyond',
     subheadline:
-      'Submit your pickup, route, and schedule online. Our operations team personally verifies availability and confirms your fare directly.',
+      'Submit your pickup, destination, and travel schedule online. Our operations desk confirms availability and your INR fare directly.',
     ctaLabel: 'Book a Ride',
   },
   aboutContent: {
     summary:
-      'Crystal Tours & Travels is a Pune-based car rental and travel service listed in Bhawani Peth. Detailed company history and credentials will be published once confirmed by the business owner.',
+      'Crystal Tours & Travels is a Pune-based cab and car rental service located in Bhawani Peth, offering reliable local rides, airport transfers, outstation travel, and custom tour itineraries.',
     mission:
-      'To make trip requests clear, transparent, and personally coordinated—giving travellers dependable vehicles without guesswork.',
+      'To deliver punctual, comfortable, and personally coordinated cab travel with transparent upfront INR fare confirmation.',
     values: [
       {
         title: 'Personal Verification',
@@ -53,6 +52,6 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
           'Vehicles and drivers are scheduled carefully to prevent overlaps and keep trips punctual.',
       },
     ],
-    experienceNote: 'Verified years in operation and credentials pending owner confirmation.',
+    experienceNote: 'Serving local, airport, and outstation travellers from Bhawani Peth, Pune.',
   },
 };

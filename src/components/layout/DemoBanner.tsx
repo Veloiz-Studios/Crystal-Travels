@@ -6,7 +6,7 @@ interface DemoBannerProps {
 }
 
 export function DemoBanner({ appMode, isPlaceholder }: DemoBannerProps) {
-  if (appMode === 'production' && !isPlaceholder) {
+  if (appMode !== 'demo' && !isPlaceholder) {
     return null;
   }
 
@@ -18,9 +18,8 @@ export function DemoBanner({ appMode, isPlaceholder }: DemoBannerProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 text-center">
         <AlertTriangle className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
         <span>
-          <strong>{appMode === 'demo' ? 'Demonstration Environment:' : 'Placeholder Preview:'}</strong>{' '}
-          Contact details, fleet records, and sample packages shown here are synthetic placeholders
-          awaiting owner confirmation before live bookings open.
+          <strong>{appMode === 'demo' ? 'Demonstration Environment:' : 'Preview Mode:'}</strong>{' '}
+          Sample records shown here are for preview until verified in Settings.
         </span>
       </div>
     </div>

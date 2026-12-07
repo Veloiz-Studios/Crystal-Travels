@@ -66,9 +66,11 @@ export function FleetCatalog({ vehicles }: FleetCatalogProps) {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex flex-col items-center gap-2 text-slate-400">
-                    <Car className="h-10 w-10" aria-hidden="true" />
-                    <span className="text-xs font-medium">Photo pending owner upload</span>
+                  <div className="flex flex-col items-center gap-2 text-slate-500">
+                    <Car className="h-12 w-12 text-slate-400" aria-hidden="true" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      {vehicle.category.replace(/_/g, ' ')} · {vehicle.seats} Seats
+                    </span>
                   </div>
                 )}
                 <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-800 shadow-sm">

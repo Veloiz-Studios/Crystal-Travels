@@ -79,11 +79,20 @@ export function PublicFooter({ profile }: PublicFooterProps) {
           </p>
           <p className="flex items-center gap-2 text-slate-300">
             <Phone className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-            <span>{profile.phone}</span>
+            <a href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`} className="hover:text-white">
+              {profile.phone}
+            </a>
           </p>
           <p className="flex items-center gap-2 text-slate-300">
             <MessageCircle className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-            <span>WhatsApp: {profile.whatsapp}</span>
+            <a
+              href={`https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white"
+            >
+              WhatsApp: {profile.whatsapp}
+            </a>
           </p>
           {profile.email && (
             <p className="flex items-center gap-2 text-slate-300">

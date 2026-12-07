@@ -68,13 +68,13 @@ export function PublicHeader({ businessName, phone }: PublicHeaderProps) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href="/contact"
+          <a
+            href={`tel:${phone.replace(/[^\d+]/g, '')}`}
             className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{phone}</span>
-          </Link>
+          </a>
           <Link
             href="/book"
             className="inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
