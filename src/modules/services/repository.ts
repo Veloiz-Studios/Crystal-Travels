@@ -6,9 +6,9 @@ import type { PublicServiceItem } from './types';
 export const PLACEHOLDER_SERVICES: PublicServiceItem[] = [
   {
     id: 'svc-local',
-    name: 'Local Pune Travel',
+    name: 'Local & Intracity Taxi',
     slug: 'local-travel',
-    shortDescription: 'Point-to-point rides and hourly cab packages across Pune & PCMC.',
+    shortDescription: '24-hour point-to-point rides and local car rentals across Pune & PCMC.',
     description:
       'Flexible cab requests for city commutes, business meetings, family visits, and day errands across Pune.',
     iconName: 'MapPin',
@@ -16,11 +16,11 @@ export const PLACEHOLDER_SERVICES: PublicServiceItem[] = [
   },
   {
     id: 'svc-outstation',
-    name: 'Outstation Travel',
+    name: 'Outstation Car Rental',
     slug: 'outstation',
-    shortDescription: 'Intercity highway cabs across Maharashtra and neighbouring states.',
+    shortDescription: 'Intercity travel to Mumbai, Lonavala, Mahabaleshwar, Shirdi, Nashik & Goa.',
     description:
-      'Comfortable multi-city and weekend highway trips from Pune to Mumbai, Lonavala, Mahabaleshwar, Shirdi, and beyond.',
+      'Comfortable multi-city and weekend highway trips from Pune with experienced drivers.',
     iconName: 'Compass',
     sortOrder: 2,
   },
@@ -28,19 +28,19 @@ export const PLACEHOLDER_SERVICES: PublicServiceItem[] = [
     id: 'svc-airport',
     name: 'Airport Transfers',
     slug: 'airport-transfer',
-    shortDescription: 'Scheduled pickups and drops for Pune (PNQ) & Mumbai (BOM) airports.',
+    shortDescription: 'Scheduled 24/7 pickups and drops for Pune (PNQ) & Mumbai (BOM) airports.',
     description:
       'Share your flight number and arrival schedule so our team can coordinate timely airport pickup.',
     iconName: 'Plane',
     sortOrder: 3,
   },
   {
-    id: 'svc-roundtrip',
-    name: 'One-Way & Round Trips',
-    slug: 'round-trip',
-    shortDescription: 'Single-direction drops or multi-day round-trip itineraries.',
+    id: 'svc-corporate',
+    name: 'Corporate & Monthly Rentals',
+    slug: 'corporate-monthly',
+    shortDescription: 'Short-term and long-term corporate travel, client visits & employee transport.',
     description:
-      'Choose one-way or multi-day round trips with transparent INR fare quotes discussed upfront.',
+      'Dedicated chauffeur-driven Sedans, Innova/MUVs, and Force Travellers for corporate events and monthly contracts.',
     iconName: 'Repeat',
     sortOrder: 4,
   },
