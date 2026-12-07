@@ -20,12 +20,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--brand-surface);
   color: var(--brand-ink);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 .font-display {

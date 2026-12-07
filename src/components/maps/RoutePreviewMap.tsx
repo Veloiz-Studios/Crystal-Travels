@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import 'mapbox-gl/dist/mapbox-gl.css';
-import { Clock, MapPin, Navigation, Route } from 'lucide-react';
 import type { Coordinates } from '@/integrations/maps/types';
 
 interface RoutePreviewMapProps {
@@ -126,11 +125,11 @@ export function RoutePreviewMap({
   }, [mapboxToken, pickupCoords, destCoords, geometryGeoJson]);
 
   return (
-    <div className="overflow-hidden border border-[#E5DFD0] bg-white">
+    <div className="min-w-0 overflow-hidden border border-[#E5DFD0] bg-white">
       {mapboxToken ? (
         <div
           ref={mapContainerRef}
-          className="h-64 w-full bg-[#F2EDE2]"
+          className="h-64 w-full max-w-full overflow-hidden bg-[#F2EDE2]"
           aria-label="Interactive route preview map"
         />
       ) : (
@@ -142,9 +141,8 @@ export function RoutePreviewMap({
             backgroundSize: '20px 20px',
           }}
         >
-          <div className="flex items-center justify-between border-b border-[#E5DFD0] pb-3">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111827]">
-              <Route className="h-3.5 w-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
+          <div className="flex items-center justify-between gap-2 border-b border-[#E5DFD0] pb-3">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111827]">
               Route Ledger
             </span>
             <span className="rounded-sm border border-[#E5DFD0] bg-[#FAF8F3] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
@@ -154,26 +152,30 @@ export function RoutePreviewMap({
 
           <div className="space-y-3 text-xs text-[#111827]">
             <div className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
-              <div>
+              <span
+                className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-700"
+                aria-hidden="true"
+              />
+              <div className="min-w-0">
                 <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
                   Origin
                 </span>
-                <span className="font-medium">
+                <span className="break-words font-medium">
                   {pickupLabel || 'Select or enter pickup location'}
                 </span>
               </div>
             </div>
             <div className="flex items-start gap-2.5">
-              <Navigation
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)]"
+              <span
+                className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+                style={{ backgroundColor: 'var(--brand-accent)' }}
                 aria-hidden="true"
               />
-              <div>
+              <div className="min-w-0">
                 <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
                   Destination
                 </span>
-                <span className="font-medium">
+                <span className="break-words font-medium">
                   {destLabel || 'Select or enter destination'}
                 </span>
               </div>
@@ -186,14 +188,8 @@ export function RoutePreviewMap({
         {distanceMeters != null && durationSeconds != null ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="tabular-nums flex flex-wrap items-center gap-4 font-semibold text-[#111827]">
-              <span className="inline-flex items-center gap-1.5">
-                <Route className="h-3.5 w-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
-                Est. {formatDistance(distanceMeters)}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
-                Est. {formatDuration(durationSeconds)}
-              </span>
+              <span>Distance: {formatDistance(distanceMeters)}</span>
+              <span>Duration: {formatDuration(durationSeconds)}</span>
             </div>
             <span className="text-[11px] text-[#525866]">
               Estimates only — final INR fare confirmed manually.

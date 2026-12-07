@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check, CheckCircle2, Copy, Loader2, ShieldAlert } from 'lucide-react';
+import { Check, Copy, Loader2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import type { Coordinates, RoutePreview } from '@/integrations/maps/types';
 import type { TripTypeConfig } from '@/modules/settings/types';
 import { LocationAutocompleteInput } from '@/components/maps/LocationAutocompleteInput';
@@ -216,9 +217,13 @@ export function BookingRequestForm({
 
   if (confirmation) {
     return (
-      <div className="space-y-6 border border-[#E5DFD0] bg-white p-6 sm:p-8">
-        <div className="flex items-start gap-3.5 border-b border-[#E5DFD0] pb-5">
-          <CheckCircle2 className="mt-1 h-7 w-7 shrink-0 text-emerald-700" aria-hidden="true" />
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="space-y-6 border border-[#E5DFD0] bg-white p-6 sm:p-8"
+      >
+        <div className="border-b border-[#E5DFD0] pb-5">
           <div className="space-y-1.5">
             <span className="inline-block rounded-sm border border-[#C87A19]/40 bg-[#F2EDE2] px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A5B0F]">
               Status: {confirmation.status} · Awaiting Verification
@@ -228,11 +233,11 @@ export function BookingRequestForm({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border border-[#E5DFD0] bg-[#F2EDE2]/70 p-5">
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#525866]">
               Booking Reference
             </p>
-            <p className="tabular-nums mt-1 font-mono text-2xl font-bold tracking-wide text-[#111827]">
+            <p className="tabular-nums mt-1 break-all font-mono text-2xl font-bold tracking-wide text-[#111827]">
               {confirmation.reference}
             </p>
           </div>
@@ -255,11 +260,7 @@ export function BookingRequestForm({
           </button>
         </div>
 
-        <div className="flex items-start gap-3 border-l-2 border-[#C87A19] bg-[#FAF8F3] p-4 text-sm text-[#111827]">
-          <ShieldAlert
-            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-accent)]"
-            aria-hidden="true"
-          />
+        <div className="border-l-2 border-[#C87A19] bg-[#FAF8F3] p-4 text-sm text-[#111827]">
           <p>{confirmation.notice}</p>
         </div>
 
@@ -298,13 +299,13 @@ export function BookingRequestForm({
         >
           Submit Another Request
         </button>
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-8 lg:grid-cols-12" noValidate>
-      <div className="space-y-7 border border-[#E5DFD0] bg-white p-6 sm:p-8 lg:col-span-7">
+    <form onSubmit={handleSubmit} className="grid min-w-0 gap-8 lg:grid-cols-12" noValidate>
+      <div className="min-w-0 space-y-7 border border-[#E5DFD0] bg-white p-5 sm:p-8 lg:col-span-7">
         {errorMsg && (
           <div
             role="alert"
@@ -637,7 +638,7 @@ export function BookingRequestForm({
       </div>
 
       {/* Side Route Preview */}
-      <div className="space-y-5 lg:col-span-5">
+      <div className="min-w-0 space-y-5 lg:col-span-5">
         <RoutePreviewMap
           pickupLabel={pickupAddress}
           pickupCoords={pickupCoords}

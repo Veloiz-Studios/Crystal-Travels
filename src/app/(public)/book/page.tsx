@@ -3,6 +3,7 @@ import { getPublicSiteSettings } from '@/modules/settings/service';
 import { getPublicVehicles } from '@/modules/vehicles/service';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BookingRequestForm } from '@/components/forms/BookingRequestForm';
+import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 
 export const metadata: Metadata = {
   title: 'Book a Ride | Crystal Tours & Travels',
@@ -48,17 +49,19 @@ export default async function BookPage({ searchParams }: BookPageProps) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <BookingRequestForm
-          tripTypes={settings.tripTypes}
-          vehicleCategories={categories}
-          initialTripType={query.tripType}
-          initialVehicleCategory={query.vehicleCategory}
-          initialPickup={query.pickupAddress}
-          initialDest={query.destAddress}
-          initialNotes={initialNotes}
-        />
-      </div>
+      <ScrollReveal>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <BookingRequestForm
+            tripTypes={settings.tripTypes}
+            vehicleCategories={categories}
+            initialTripType={query.tripType}
+            initialVehicleCategory={query.vehicleCategory}
+            initialPickup={query.pickupAddress}
+            initialDest={query.destAddress}
+            initialNotes={initialNotes}
+          />
+        </div>
+      </ScrollReveal>
     </div>
   );
 }

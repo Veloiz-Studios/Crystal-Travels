@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, MapPin, Navigation } from 'lucide-react';
+import { motion } from 'framer-motion';
 import type { TripTypeConfig } from '@/modules/settings/types';
+import { dispatchRouteTransitionStart } from '@/components/motion/RouteTransitionLoader';
 
 interface QuickTripLauncherProps {
   tripTypes: TripTypeConfig[];
@@ -29,7 +30,9 @@ export function QuickTripLauncher({ tripTypes }: QuickTripLauncherProps) {
     if (tripType) params.set('tripType', tripType);
     if (pickupAddress.trim()) params.set('pickupAddress', pickupAddress.trim());
     if (destAddress.trim()) params.set('destAddress', destAddress.trim());
-    router.push(`/book?${params.toString()}`);
+    const targetHref = `/book?${params.toString()}`;
+    dispatchRouteTransitionStart(targetHref);
+    router.push(targetHref);
   }
 
   function applyPopularRoute(route: (typeof POPULAR_ROUTES)[number]) {
@@ -42,11 +45,11 @@ export function QuickTripLauncher({ tripTypes }: QuickTripLauncherProps) {
   return (
     <form
       onSubmit={handleLaunch}
-      className="border border-[#E5DFD0] bg-white p-4 sm:p-5"
+      className="min-w-0 border border-[#E5DFD0] bg-white p-4 sm:p-5"
       aria-label="Quick trip request launcher"
     >
-      <div className="flex items-center justify-between border-b border-[#E5DFD0] pb-2.5">
-        <div>
+      <div className="flex items-center justify-between gap-2 border-b border-[#E5DFD0] pb-2.5">
+        <div className="min-w-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--brand-accent-text)]">
             Concierge Dispatch
           </p>
@@ -54,12 +57,12 @@ export function QuickTripLauncher({ tripTypes }: QuickTripLauncherProps) {
             Quick Trip Launcher
           </h2>
         </div>
-        <span className="tabular-nums rounded-sm border border-[#E5DFD0] bg-[#FAF8F3] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
+        <span className="tabular-nums shrink-0 rounded-sm border border-[#E5DFD0] bg-[#FAF8F3] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
           24/7 Desk
         </span>
       </div>
 
-      {/* Trip Type Selector — balanced 3x2 / 2x3 grid with zero orphan pills */}
+      {/* Trip Type Selector */}
       <div className="mt-3">
         <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#525866]">
           Trip Category
@@ -68,12 +71,14 @@ export function QuickTripLauncher({ tripTypes }: QuickTripLauncherProps) {
           {tripTypes.map((item) => {
             const active = item.code === tripType;
             return (
-              <button
+              <motion.button
                 key={item.code}
                 type="button"
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setTripType(item.code)}
                 aria-pressed={active}
-                className={`truncate rounded-sm px-2.5 py-1.5 text-center text-xs font-medium transition ${
+                title={item.label}
+                className={`min-w-0 truncate rounded-sm px-2.5 py-1.5 text-center text-xs font-medium transition-colors ${
                   active
                     ? 'text-white'
                     : 'border border-[#E5DFD0] bg-[#FAF8F3] text-[#525866] hover:border-[#C87A19]/50 hover:text-[#111827]'
@@ -81,7 +86,7 @@ export function QuickTripLauncher({ tripTypes }: QuickTripLauncherProps) {
                 style={active ? { backgroundColor: 'var(--brand-primary)' } : undefined}
               >
                 {item.label}
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -89,50 +94,38 @@ export function QuickTripLauncher({ tripTypes }: QuickTripLauncherProps) {
 
       {/* Optional Pickup / Destination */}
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="quick-pickup"
             className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#525866]"
           >
             Pickup Area (Optional)
           </label>
-          <div className="relative mt-1">
-            <MapPin
-              className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--brand-accent-text)]"
-              aria-hidden="true"
-            />
-            <input
-              id="quick-pickup"
-              type="text"
-              value={pickupAddress}
-              onChange={(e) => setPickupAddress(e.target.value)}
-              placeholder="Bhawani Peth, Kothrud..."
-              className="w-full rounded-sm border border-[#E5DFD0] bg-[#FAF8F3]/60 py-1.5 pl-8 pr-2.5 text-xs text-[#111827] placeholder:text-[#525866]/70 focus:border-[var(--brand-primary)] focus:bg-white focus:outline-none"
-            />
-          </div>
+          <input
+            id="quick-pickup"
+            type="text"
+            value={pickupAddress}
+            onChange={(e) => setPickupAddress(e.target.value)}
+            placeholder="Bhawani Peth, Kothrud..."
+            className="mt-1 w-full rounded-sm border border-[#E5DFD0] bg-[#FAF8F3]/60 px-3 py-1.5 text-xs text-[#111827] placeholder:text-[#525866]/70 focus:border-[var(--brand-primary)] focus:bg-white focus:outline-none"
+          />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="quick-dest"
             className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#525866]"
           >
             Destination (Optional)
           </label>
-          <div className="relative mt-1">
-            <Navigation
-              className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--brand-primary)]"
-              aria-hidden="true"
-            />
-            <input
-              id="quick-dest"
-              type="text"
-              value={destAddress}
-              onChange={(e) => setDestAddress(e.target.value)}
-              placeholder="Pune Airport, Lonavala..."
-              className="w-full rounded-sm border border-[#E5DFD0] bg-[#FAF8F3]/60 py-1.5 pl-8 pr-2.5 text-xs text-[#111827] placeholder:text-[#525866]/70 focus:border-[var(--brand-primary)] focus:bg-white focus:outline-none"
-            />
-          </div>
+          <input
+            id="quick-dest"
+            type="text"
+            value={destAddress}
+            onChange={(e) => setDestAddress(e.target.value)}
+            placeholder="Pune Airport, Lonavala..."
+            className="mt-1 w-full rounded-sm border border-[#E5DFD0] bg-[#FAF8F3]/60 px-3 py-1.5 text-xs text-[#111827] placeholder:text-[#525866]/70 focus:border-[var(--brand-primary)] focus:bg-white focus:outline-none"
+          />
         </div>
       </div>
 
@@ -145,18 +138,19 @@ export function QuickTripLauncher({ tripTypes }: QuickTripLauncherProps) {
           {POPULAR_ROUTES.map((route) => {
             const selected = destAddress === route.dest;
             return (
-              <button
+              <motion.button
                 key={route.label}
                 type="button"
+                whileTap={{ scale: 0.97 }}
                 onClick={() => applyPopularRoute(route)}
-                className={`rounded-sm border px-2 py-1 text-[11px] font-medium transition ${
+                className={`rounded-sm border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                   selected
                     ? 'border-[#C87A19] bg-[#F2EDE2] text-[#111827]'
                     : 'border-[#E5DFD0] bg-white text-[#525866] hover:bg-[#FAF8F3] hover:text-[#111827]'
                 }`}
               >
                 {route.label}
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -166,14 +160,15 @@ export function QuickTripLauncher({ tripTypes }: QuickTripLauncherProps) {
         <p className="text-[11px] leading-snug text-[#525866]">
           Instant reference · Direct INR fare agreed before dispatch
         </p>
-        <button
+        <motion.button
           type="submit"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:opacity-92"
+          whileHover={{ y: -1 }}
+          whileTap={{ scale: 0.985 }}
+          className="inline-flex shrink-0 items-center justify-center rounded-sm px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:opacity-92"
           style={{ backgroundColor: 'var(--brand-primary)' }}
         >
-          <span>Continue to Booking</span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#F4B860]" aria-hidden="true" />
-        </button>
+          Continue to Booking
+        </motion.button>
       </div>
     </form>
   );

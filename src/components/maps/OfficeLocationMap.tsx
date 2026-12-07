@@ -1,7 +1,5 @@
 'use client';
 
-import { ExternalLink, MapPin, Navigation } from 'lucide-react';
-
 interface OfficeLocationMapProps {
   businessName: string;
   address: string;
@@ -24,7 +22,7 @@ export function OfficeLocationMap({
     : null;
 
   return (
-    <div className="overflow-hidden border border-[#E5DFD0] bg-white">
+    <div className="min-w-0 overflow-hidden border border-[#E5DFD0] bg-white">
       {staticMapUrl ? (
         <div className="relative aspect-[16/9] w-full bg-[#F2EDE2]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -33,39 +31,34 @@ export function OfficeLocationMap({
             alt={`Map pin for ${businessName}`}
             className="h-full w-full object-cover"
           />
-          <span className="tabular-nums absolute bottom-3 left-3 border border-[#E5DFD0] bg-[#FAF8F3]/95 px-3 py-1 text-[11px] font-semibold text-[#111827]">
+          <span className="tabular-nums absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate border border-[#E5DFD0] bg-[#FAF8F3]/95 px-3 py-1 text-[11px] font-semibold text-[#111827]">
             {lat.toFixed(4)}° N, {lng.toFixed(4)}° E
           </span>
         </div>
       ) : (
         <div
-          className="flex flex-col items-center justify-center gap-3 bg-[#F2EDE2] px-6 py-12 text-center"
+          className="flex flex-col items-center justify-center gap-2.5 bg-[#F2EDE2] px-6 py-12 text-center"
           style={{
             backgroundImage:
               'linear-gradient(to right, rgba(11,31,51,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,31,51,0.04) 1px, transparent 1px)',
             backgroundSize: '20px 20px',
           }}
         >
-          <span
-            className="flex h-11 w-11 items-center justify-center rounded-sm border border-[#C87A19]/40 text-white"
-            style={{ backgroundColor: 'var(--brand-primary)' }}
-          >
-            <MapPin className="h-5 w-5 text-[#F4B860]" aria-hidden="true" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--brand-accent-text)]">
+            Verified Coordinates
           </span>
-          <div className="space-y-1">
-            <p className="font-display text-lg text-[#111827]">Bhawani Peth Dispatch Pin</p>
-            <p className="tabular-nums text-xs text-[#525866]">
-              Coordinates: {lat.toFixed(4)}° N, {lng.toFixed(4)}° E — Live Mapbox preview activates
-              when a public Mapbox token is configured.
-            </p>
-          </div>
+          <p className="font-display text-lg text-[#111827]">Bhawani Peth Dispatch Pin</p>
+          <p className="tabular-nums text-xs text-[#525866]">
+            {lat.toFixed(4)}° N, {lng.toFixed(4)}° E — Live Mapbox preview activates when a public
+            Mapbox token is configured.
+          </p>
         </div>
       )}
 
       <div className="flex flex-col gap-4 border-t border-[#E5DFD0] bg-[#FAF8F3] p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <p className="font-display text-base text-[#111827]">{businessName}</p>
-          <p className="text-xs leading-relaxed text-[#525866]">{address}</p>
+          <p className="break-words text-xs leading-relaxed text-[#525866]">{address}</p>
           {isPlaceholder && (
             <p className="text-[11px] font-medium text-[#9A5B0F]">
               Preliminary location pin — exact pin to be verified by the owner before launch.
@@ -77,12 +70,10 @@ export function OfficeLocationMap({
           href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:opacity-92"
+          className="inline-flex shrink-0 items-center justify-center rounded-sm px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:opacity-92"
           style={{ backgroundColor: 'var(--brand-primary)' }}
         >
-          <Navigation className="h-3.5 w-3.5 text-[#F4B860]" aria-hidden="true" />
           Open Directions
-          <ExternalLink className="h-3 w-3 opacity-80" aria-hidden="true" />
         </a>
       </div>
     </div>
