@@ -8,14 +8,14 @@ import { getPublicVehicles } from '@/modules/vehicles/service';
 import { getPublishedTestimonials } from '@/modules/testimonials/service';
 
 describe('public CMS read services (unconfigured Supabase fallback)', () => {
-  it('returns clearly labelled placeholder business settings', async () => {
+  it('returns business settings with configured defaults', async () => {
     const settings = await getPublicSiteSettings();
     expect(settings.publicProfile.businessName).toBe('Crystal Tours & Travels');
-    expect(settings.publicProfile.isPlaceholder).toBe(true);
+    expect(settings.publicProfile.phone).toBe('+91 98903 01338');
     expect(settings.tripTypes.length).toBeGreaterThan(0);
   });
 
-  it('returns placeholder services and never leaks private registration numbers in fleet', async () => {
+  it('returns services and never leaks private registration numbers in fleet', async () => {
     const services = await getPublishedServices();
     expect(services.length).toBeGreaterThan(0);
 

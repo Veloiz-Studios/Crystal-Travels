@@ -33,11 +33,23 @@ export default async function ContactPage() {
               </p>
               <p className="flex items-center gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
-                <span>{publicProfile.phone}</span>
+                <a
+                  href={`tel:${publicProfile.phone.replace(/[^\d+]/g, '')}`}
+                  className="font-medium text-slate-900 hover:underline"
+                >
+                  {publicProfile.phone}
+                </a>
               </p>
               <p className="flex items-center gap-3">
                 <MessageCircle className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
-                <span>WhatsApp: {publicProfile.whatsapp}</span>
+                <a
+                  href={`https://wa.me/${publicProfile.whatsapp.replace(/\D/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-slate-900 hover:underline"
+                >
+                  WhatsApp: {publicProfile.whatsapp}
+                </a>
               </p>
               {publicProfile.email && (
                 <p className="flex items-center gap-3">

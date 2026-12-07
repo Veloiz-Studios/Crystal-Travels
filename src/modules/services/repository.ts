@@ -5,42 +5,42 @@ import type { PublicServiceItem } from './types';
 
 export const PLACEHOLDER_SERVICES: PublicServiceItem[] = [
   {
-    id: 'demo-svc-local',
+    id: 'svc-local',
     name: 'Local Pune Travel',
     slug: 'local-travel',
-    shortDescription: 'Point-to-point and hourly local cab requests within Pune (Placeholder).',
+    shortDescription: 'Point-to-point rides and hourly cab packages across Pune & PCMC.',
     description:
-      'Flexible cab requests for errands, business meetings, family visits, and city travel across Pune.',
+      'Flexible cab requests for city commutes, business meetings, family visits, and day errands across Pune.',
     iconName: 'MapPin',
     sortOrder: 1,
   },
   {
-    id: 'demo-svc-outstation',
-    name: 'Outstation Trips',
+    id: 'svc-outstation',
+    name: 'Outstation Travel',
     slug: 'outstation',
-    shortDescription: 'Intercity travel requests across Maharashtra and neighbouring states (Placeholder).',
+    shortDescription: 'Intercity highway cabs across Maharashtra and neighbouring states.',
     description:
-      'Comfortable multi-city and weekend highway trips coordinated directly with our operations team.',
+      'Comfortable multi-city and weekend highway trips from Pune to Mumbai, Lonavala, Mahabaleshwar, Shirdi, and beyond.',
     iconName: 'Compass',
     sortOrder: 2,
   },
   {
-    id: 'demo-svc-airport',
+    id: 'svc-airport',
     name: 'Airport Transfers',
     slug: 'airport-transfer',
-    shortDescription: 'Scheduled pickups and drops for Pune & Mumbai airports (Placeholder).',
+    shortDescription: 'Scheduled pickups and drops for Pune (PNQ) & Mumbai (BOM) airports.',
     description:
-      'Share your flight number and arrival schedule so our team can align pickup timing accurately.',
+      'Share your flight number and arrival schedule so our team can coordinate timely airport pickup.',
     iconName: 'Plane',
     sortOrder: 3,
   },
   {
-    id: 'demo-svc-roundtrip',
+    id: 'svc-roundtrip',
     name: 'One-Way & Round Trips',
     slug: 'round-trip',
-    shortDescription: 'Single-direction drops or return itineraries confirmed upfront (Placeholder).',
+    shortDescription: 'Single-direction drops or multi-day round-trip itineraries.',
     description:
-      'Choose one-way or multi-day round trips with transparent INR fare quotes discussed before confirmation.',
+      'Choose one-way or multi-day round trips with transparent INR fare quotes discussed upfront.',
     iconName: 'Repeat',
     sortOrder: 4,
   },
