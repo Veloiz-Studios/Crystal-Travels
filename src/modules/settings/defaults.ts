@@ -7,8 +7,8 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
     tagline: 'Reliable Cab & Travel Requests in Pune (Demo Placeholder)',
     address:
       'Sadguru Niwas, Agarwal Colony, Bhawani Peth, Pune, Maharashtra 411002 (Preliminary — To Be Verified by Owner)',
-    officeLat: 18.5089,
-    officeLng: 73.8686,
+    officeLat: 18.5098267,
+    officeLng: 73.8762021,
     phone: '+91 00000 00000 (Placeholder)',
     whatsapp: '+91 00000 00000 (Placeholder)',
     email: 'placeholder-contact@example.com',
