@@ -23,13 +23,9 @@ export function buildCreateBookingSchema(now: Date = new Date()) {
           return normalized;
         }),
       email: z
-        .string()
-        .trim()
-        .email('Enter a valid email address.')
-        .max(160)
-        .optional()
-        .or(z.literal(''))
-        .transform((v) => (v ? v : undefined)),
+        .union([z.string().trim().email('Enter a valid email address.').max(160), z.literal('')])
+        .transform((v) => (v ? v : undefined))
+        .optional(),
       tripType: z.string().trim().min(2).max(40),
       pickupAddress: z.string().trim().min(3, 'Pickup location is required').max(300),
       pickupLat: coordinateSchema.min(-90).max(90).optional(),
