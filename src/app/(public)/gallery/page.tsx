@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getPublishedGallery } from '@/modules/gallery/service';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GalleryGrid } from '@/components/gallery/GalleryGrid';
+import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 
 export const metadata: Metadata = {
   title: 'Gallery | Crystal Tours & Travels',
@@ -24,9 +25,11 @@ export default async function GalleryPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <GalleryGrid items={items} />
-      </div>
+      <ScrollReveal>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <GalleryGrid items={items} />
+        </div>
+      </ScrollReveal>
     </div>
   );
 }

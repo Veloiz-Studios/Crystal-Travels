@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, Loader2, Send } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 interface EnquiryResponse {
   id?: string;
@@ -82,13 +83,14 @@ export function ContactEnquiryForm() {
       </div>
 
       {successMsg && (
-        <div
+        <motion.div
           role="status"
-          className="flex items-start gap-2.5 border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="border-l-2 border-emerald-700 bg-emerald-50 p-4 text-sm text-emerald-900"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
-          <span>{successMsg}</span>
-        </div>
+          {successMsg}
+        </motion.div>
       )}
 
       {errorMsg && (
@@ -189,9 +191,10 @@ export function ContactEnquiryForm() {
         )}
       </div>
 
-      <button
+      <motion.button
         type="submit"
         disabled={submitting}
+        whileTap={{ scale: 0.985 }}
         className="inline-flex w-full items-center justify-center gap-2 rounded-sm px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:opacity-92 disabled:opacity-60 sm:w-auto"
         style={{ backgroundColor: 'var(--brand-primary)' }}
       >
@@ -201,12 +204,9 @@ export function ContactEnquiryForm() {
             Sending...
           </>
         ) : (
-          <>
-            <Send className="h-3.5 w-3.5 text-[#F4B860]" aria-hidden="true" />
-            Send Enquiry
-          </>
+          'Send Enquiry'
         )}
-      </button>
+      </motion.button>
     </form>
   );
 }

@@ -1,4 +1,3 @@
-import { Compass } from 'lucide-react';
 import type { PublicPackageItem } from '@/modules/packages/types';
 
 export function PackageHeaderVisual({
@@ -12,9 +11,13 @@ export function PackageHeaderVisual({
     return (
       <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E5DFD0] bg-[#F2EDE2]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={pkg.imageUrl} alt={pkg.name} className="h-full w-full object-cover" />
+        <img
+          src={pkg.imageUrl}
+          alt={pkg.name}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+        />
         {pkg.destinationName && (
-          <span className="absolute left-3 top-3 rounded-sm border border-[#E5DFD0] bg-[#FAF8F3]/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#111827]">
+          <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-sm border border-[#E5DFD0] bg-[#FAF8F3]/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#111827]">
             {pkg.destinationName}
           </span>
         )}
@@ -27,7 +30,7 @@ export function PackageHeaderVisual({
       className="relative overflow-hidden border-b border-[#E5DFD0] px-6 py-5 text-[#FAF8F3]"
       style={{ backgroundColor: 'var(--brand-primary)' }}
     >
-      {/* Subtle geometric Deccan contour arc */}
+      {/* Geometric Deccan contour arc */}
       <svg
         viewBox="0 0 320 90"
         className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
@@ -50,10 +53,10 @@ export function PackageHeaderVisual({
         <span className="tabular-nums text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F4B860]">
           ITINERARY {String(index + 1).padStart(2, '0')}
         </span>
-        <Compass className="h-4 w-4 text-[#F4B860]" aria-hidden="true" />
+        <span className="h-px w-8 bg-[#F4B860]/60" aria-hidden="true" />
       </div>
 
-      <p className="relative mt-2 text-xs font-medium tracking-wide text-slate-200">
+      <p className="relative mt-2 truncate text-xs font-medium tracking-wide text-slate-200">
         {pkg.destinationName ?? 'Pune Outstation Circuit'}
       </p>
     </div>

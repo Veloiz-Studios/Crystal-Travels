@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getPublicVehicles } from '@/modules/vehicles/service';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { FleetCatalog } from '@/components/fleet/FleetCatalog';
+import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 
 export const metadata: Metadata = {
   title: 'Fleet | Crystal Tours & Travels',
@@ -24,9 +25,11 @@ export default async function FleetPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <FleetCatalog vehicles={vehicles} />
-      </div>
+      <ScrollReveal>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <FleetCatalog vehicles={vehicles} />
+        </div>
+      </ScrollReveal>
     </div>
   );
 }

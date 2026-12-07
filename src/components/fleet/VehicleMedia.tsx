@@ -169,7 +169,7 @@ export function VehicleMedia({ vehicle }: { vehicle: PublicVehicleItem }) {
         }}
       >
         <CategorySpecSilhouette category={vehicle.category} />
-        <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#525866]">
+        <p className="mt-2 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-[#525866]">
           Category Specification · Confirmed on Dispatch
         </p>
       </div>

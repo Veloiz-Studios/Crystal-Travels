@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import type { PublicProfile } from '@/modules/settings/types';
 
 interface PublicFooterProps {
@@ -12,11 +11,11 @@ export function PublicFooter({ profile }: PublicFooterProps) {
 
   return (
     <footer
-      className="border-t border-[#E5DFD0] text-[#E8E2D5]"
+      className="overflow-x-clip border-t border-[#E5DFD0] text-[#E8E2D5]"
       style={{ backgroundColor: 'var(--brand-primary)' }}
     >
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 lg:px-8">
-        <div className="space-y-4 md:col-span-5">
+        <div className="min-w-0 space-y-4 md:col-span-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F4B860]">
             Bhawani Peth · Pune 411042
           </p>
@@ -24,7 +23,7 @@ export function PublicFooter({ profile }: PublicFooterProps) {
             {profile.businessName}
           </h2>
           <p className="max-w-md text-sm leading-relaxed text-slate-300">{profile.tagline}</p>
-          <div className="inline-flex items-start gap-2.5 border-l-2 border-[#C87A19] pl-3.5 text-xs leading-relaxed text-slate-200">
+          <div className="inline-flex items-start border-l-2 border-[#C87A19] pl-3.5 text-xs leading-relaxed text-slate-200">
             <span>
               All booking requests receive an immediate reference number and are personally verified
               in INR by our Pune dispatch desk prior to trip confirmation.
@@ -32,7 +31,7 @@ export function PublicFooter({ profile }: PublicFooterProps) {
           </div>
         </div>
 
-        <div className="space-y-3 md:col-span-2">
+        <div className="min-w-0 space-y-3 md:col-span-2">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F4B860]">
             Explore
           </h3>
@@ -60,7 +59,7 @@ export function PublicFooter({ profile }: PublicFooterProps) {
           </ul>
         </div>
 
-        <div className="space-y-3 md:col-span-2">
+        <div className="min-w-0 space-y-3 md:col-span-2">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F4B860]">
             Concierge
           </h3>
@@ -81,61 +80,88 @@ export function PublicFooter({ profile }: PublicFooterProps) {
               </Link>
             </li>
             <li>
-              <Link
-                href="/admin"
-                className="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-white"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#F4B860]" aria-hidden="true" />
+              <Link href="/admin" className="text-slate-300 transition hover:text-white">
                 Staff Portal
               </Link>
             </li>
           </ul>
         </div>
 
-        <div className="space-y-3.5 text-sm md:col-span-3">
+        <div className="min-w-0 space-y-3.5 text-sm md:col-span-3">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F4B860]">
             24-Hour Desk
           </h3>
-          <p className="flex items-start gap-2.5 text-slate-300">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F4B860]" aria-hidden="true" />
-            <span className="text-xs leading-relaxed">{profile.address}</span>
-          </p>
-          <p className="flex items-center gap-2.5 text-white">
-            <Phone className="h-4 w-4 shrink-0 text-[#F4B860]" aria-hidden="true" />
-            <a href={telHref} className="tabular-nums font-medium transition hover:text-[#F4B860]">
-              {profile.phone}
-            </a>
-          </p>
-          <p className="flex items-center gap-2.5 text-slate-200">
-            <MessageCircle className="h-4 w-4 shrink-0 text-[#F4B860]" aria-hidden="true" />
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tabular-nums transition hover:text-white"
-            >
-              WhatsApp: {profile.whatsapp}
-            </a>
-          </p>
-          <p className="flex items-center gap-2.5 text-xs text-slate-300">
-            <Clock className="h-4 w-4 shrink-0 text-[#F4B860]" aria-hidden="true" />
-            <span>{profile.hours}</span>
-          </p>
-          {profile.email && (
-            <p className="flex items-center gap-2.5 text-slate-300">
-              <Mail className="h-4 w-4 shrink-0 text-[#F4B860]" aria-hidden="true" />
-              <span>{profile.email}</span>
-            </p>
-          )}
+          <dl className="space-y-3">
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                Office
+              </dt>
+              <dd className="mt-0.5 break-words text-xs leading-relaxed text-slate-300">
+                {profile.address}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                Dispatch Line
+              </dt>
+              <dd className="mt-0.5">
+                <a
+                  href={telHref}
+                  className="tabular-nums font-medium text-white transition hover:text-[#F4B860]"
+                >
+                  {profile.phone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                WhatsApp Desk
+              </dt>
+              <dd className="mt-0.5">
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tabular-nums text-slate-200 transition hover:text-white"
+                >
+                  {profile.whatsapp}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                Hours
+              </dt>
+              <dd className="mt-0.5 text-xs text-slate-300">{profile.hours}</dd>
+            </div>
+            {profile.email && (
+              <div>
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                  Email
+                </dt>
+                <dd className="mt-0.5 break-all text-xs text-slate-300">{profile.email}</dd>
+              </div>
+            )}
+          </dl>
         </div>
       </div>
 
       <div className="border-t border-white/10 px-4 py-5 text-xs text-slate-400 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
           <span>
             &copy; {new Date().getFullYear()} {profile.businessName}. All rights reserved.
           </span>
-          <span>Engineered by Veloiz Studios</span>
+          <span>
+            Engineered by{' '}
+            <a
+              href="https://veloizstudios.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-200 underline decoration-[#C87A19]/75 underline-offset-4 transition hover:text-[#F4B860]"
+            >
+              Veloiz Studios
+            </a>
+          </span>
         </div>
       </div>
     </footer>
