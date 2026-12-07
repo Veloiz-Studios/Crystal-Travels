@@ -7,10 +7,14 @@ import { MockMapProvider } from '@/integrations/maps/mock';
 describe('MockMapProvider (fallback)', () => {
   const provider = new MockMapProvider();
 
-  it('returns Pune suggestions for matching queries', async () => {
+  it('returns Pune suggestions for single and multi-word queries', async () => {
     const results = await provider.autocomplete('airport');
     expect(results.length).toBeGreaterThan(0);
     expect(results[0]?.label.toLowerCase()).toContain('airport');
+
+    const multiWord = await provider.autocomplete('Pune Airport');
+    expect(multiWord.length).toBeGreaterThan(0);
+    expect(multiWord[0]?.label).toContain('Pune International Airport');
   });
 
   it('computes estimated distance, duration, and GeoJSON LineString route', async () => {

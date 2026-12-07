@@ -249,8 +249,9 @@ export function BookingAssignmentPanel({
 
       {!canAssign ? (
         <p className="text-xs text-slate-500">
-          Confirm this booking first (<strong>CONFIRMED</strong>) before assigning a driver and
-          vehicle.
+          {booking.status === 'PENDING' || booking.status === 'CONTACTED'
+            ? 'Confirm this booking first (CONFIRMED) before assigning a driver and vehicle.'
+            : `Assignment changes are closed because this booking is ${booking.status}.`}
         </p>
       ) : (
         <form action={assignAction} className="space-y-3">

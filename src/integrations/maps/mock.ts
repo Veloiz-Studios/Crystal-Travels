@@ -84,12 +84,16 @@ export class MockMapProvider implements MapProvider {
   public readonly name = 'demo-fallback';
 
   async autocomplete(query: string): Promise<PlaceSuggestion[]> {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
-    return SAMPLE_PUNE_LOCATIONS.filter(
-      (loc) =>
-        loc.address.toLowerCase().includes(q) || loc.secondaryText.toLowerCase().includes(q),
-    ).map((loc) => ({
+    const tokens = query
+      .trim()
+      .toLowerCase()
+      .split(/[\s,]+/)
+      .filter((t) => t.length >= 2);
+    if (tokens.length === 0) return [];
+    return SAMPLE_PUNE_LOCATIONS.filter((loc) => {
+      const haystack = `${loc.address} ${loc.secondaryText}`.toLowerCase();
+      return tokens.every((tok) => haystack.includes(tok));
+    }).map((loc) => ({
       placeId: loc.placeId,
       label: loc.address,
       secondaryText: `${loc.secondaryText} (Demo suggestion)`,
