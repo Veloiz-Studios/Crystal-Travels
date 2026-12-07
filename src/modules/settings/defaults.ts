@@ -4,14 +4,14 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
   publicProfile: {
     businessName: 'Crystal Tours & Travels',
     isPlaceholder: false,
-    tagline: 'Trusted Cab & Outstation Travel Services in Pune',
-    address: 'Sadguru Niwas, Agarwal Colony, Bhawani Peth, Pune, Maharashtra 411002',
+    tagline: '24/7 Car Rental, Outstation & Corporate Travel Services in Pune',
+    address: '4, Sadguru Niwas, Agarwal Colony, Near Ambedkar Hall, Bhawani Peth, Pune 411042, Maharashtra',
     officeLat: 18.5098267,
     officeLng: 73.8762021,
     phone: '+91 98903 01338',
     whatsapp: '+91 98903 01338',
     email: '',
-    hours: 'Open Daily · Call & WhatsApp Booking Desk',
+    hours: 'Open 24 Hours (Monday – Sunday)',
   },
   brandTokens: {
     primaryColor: '#0c2d48',
@@ -23,23 +23,24 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
     { code: 'ROUND_TRIP', label: 'Round Trip', enabled: true },
     { code: 'AIRPORT', label: 'Airport Transfer', enabled: true },
     { code: 'OUTSTATION', label: 'Outstation Travel', enabled: true },
+    { code: 'CORPORATE', label: 'Corporate / Monthly', enabled: true },
   ],
   homepageHero: {
-    headline: 'Trusted Cab & Travel Services Across Pune and Beyond',
+    headline: '24/7 Car Rental & Outstation Travel in Pune',
     subheadline:
-      'Submit your pickup, destination, and travel schedule online. Our operations desk confirms availability and your INR fare directly.',
+      'Hatchbacks, Sedans, 7-Seater SUVs/MUVs, and Force Travellers for local rides, airport transfers, outstation trips, and corporate rentals. Every booking is confirmed directly in INR.',
     ctaLabel: 'Book a Ride',
   },
   aboutContent: {
     summary:
-      'Crystal Tours & Travels is a Pune-based cab and car rental service located in Bhawani Peth, offering reliable local rides, airport transfers, outstation travel, and custom tour itineraries.',
+      'Crystal Tours & Travels (listed in Bhawani Peth, Pune since 2012) provides 24-hour car rental, tourist taxi, outstation travel, and monthly/corporate transportation services.',
     mission:
-      'To deliver punctual, comfortable, and personally coordinated cab travel with transparent upfront INR fare confirmation.',
+      'To deliver punctual, comfortable, and personally coordinated cab travel across Pune, Maharashtra, and Goa with transparent upfront INR fare confirmation.',
     values: [
       {
-        title: 'Personal Verification',
+        title: '24/7 Availability',
         description:
-          'Every booking request is reviewed directly by our operations desk before confirmation.',
+          'Round-the-clock booking request intake for early-morning airport drops, corporate schedules, and weekend trips.',
       },
       {
         title: 'Transparent Fare Discussion',
@@ -47,11 +48,11 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
           'Fares are discussed and agreed upfront in INR with no surprise automated surges.',
       },
       {
-        title: 'Clean & Maintained Fleet',
+        title: 'Diverse Fleet Options',
         description:
-          'Vehicles and drivers are scheduled carefully to prevent overlaps and keep trips punctual.',
+          'From compact hatchbacks and sedans to 7-seater Innova/MUVs and Force Travellers, matched cleanly to your trip.',
       },
     ],
-    experienceNote: 'Serving local, airport, and outstation travellers from Bhawani Peth, Pune.',
+    experienceNote: 'Established 2012 (per public Justdial listing; subject to owner verification).',
   },
 };
