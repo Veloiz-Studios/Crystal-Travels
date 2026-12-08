@@ -24,9 +24,22 @@ interface Bucket {
  */
 class InMemoryRateLimiter implements RateLimiter {
   private readonly buckets = new Map<string, Bucket>();
+  private readonly maxEntries = 5000;
+
+  private sweepExpired(now: number): void {
+    for (const [key, bucket] of this.buckets.entries()) {
+      if (bucket.resetAt <= now) {
+        this.buckets.delete(key);
+      }
+    }
+  }
 
   async consume(key: string, limit: number, windowMs: number): Promise<RateLimitResult> {
     const now = Date.now();
+    if (this.buckets.size > this.maxEntries) {
+      this.sweepExpired(now);
+    }
+
     const existing = this.buckets.get(key);
 
     if (!existing || existing.resetAt <= now) {

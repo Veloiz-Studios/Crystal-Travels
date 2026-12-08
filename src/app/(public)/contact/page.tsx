@@ -7,8 +7,9 @@ import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 import { buildWhatsAppUrl } from '@/lib/utils/whatsapp';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Crystal Tours & Travels',
-  description: 'Office address, map location, directions, phone, WhatsApp, and enquiry form.',
+  title: 'Contact Us',
+  description: 'Reach Crystal Tours & Travels at Bhawani Peth, Pune by phone, WhatsApp, map, or enquiry form.',
+  alternates: { canonical: '/contact' },
 };
 
 export default async function ContactPage() {

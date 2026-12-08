@@ -5,8 +5,9 @@ import { GalleryGrid } from '@/components/gallery/GalleryGrid';
 import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 
 export const metadata: Metadata = {
-  title: 'Gallery | Crystal Tours & Travels',
-  description: 'Approved photographs of vehicles, tours, destinations, and business operations.',
+  title: 'Gallery',
+  description: 'Verified photographs of Crystal Tours & Travels vehicles, destinations, and operations.',
+  alternates: { canonical: '/gallery' },
 };
 
 export default async function GalleryPage() {

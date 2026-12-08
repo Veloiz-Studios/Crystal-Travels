@@ -5,8 +5,9 @@ import { FleetCatalog } from '@/components/fleet/FleetCatalog';
 import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 
 export const metadata: Metadata = {
-  title: 'Fleet | Crystal Tours & Travels',
-  description: 'Browse available vehicle categories, seating capacities, and luggage options.',
+  title: 'Fleet',
+  description: 'Browse Hatchbacks, Sedans, 7-Seater SUVs/MUVs, and Force Travellers available in Pune.',
+  alternates: { canonical: '/fleet' },
 };
 
 export default async function FleetPage() {

@@ -29,6 +29,8 @@ export function OfficeLocationMap({
           <img
             src={staticMapUrl}
             alt={`Map pin for ${businessName}`}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
           <span className="tabular-nums absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate border border-[#E5DFD0] bg-[#FAF8F3]/95 px-3 py-1 text-[11px] font-semibold text-[#111827]">

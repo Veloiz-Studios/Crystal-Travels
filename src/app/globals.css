@@ -38,11 +38,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural editorial entrance */
+/* Subtle architectural editorial entrance without blocking initial LCP paint */
 @keyframes editorialReveal {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    opacity: 0.92;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;

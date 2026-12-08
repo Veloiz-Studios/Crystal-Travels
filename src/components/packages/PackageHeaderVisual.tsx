@@ -14,6 +14,8 @@ export function PackageHeaderVisual({
         <img
           src={pkg.imageUrl}
           alt={pkg.name}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
         {pkg.destinationName && (

@@ -5,8 +5,9 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 
 export const metadata: Metadata = {
-  title: 'About Us | Crystal Tours & Travels',
-  description: 'Learn about Crystal Tours & Travels, our mission, values, and booking process.',
+  title: 'About Us',
+  description: 'Learn about Crystal Tours & Travels in Bhawani Peth, Pune — established 2012.',
+  alternates: { canonical: '/about' },
 };
 
 export default async function AboutPage() {

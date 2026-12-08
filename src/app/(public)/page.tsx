@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getPublicEnv } from '@/lib/config/env';
 import { getPublicSiteSettings } from '@/modules/settings/service';
 import { getPublishedServices } from '@/modules/services/service';
 import { getPublicVehicles } from '@/modules/vehicles/service';
@@ -9,7 +11,11 @@ import { QuickTripLauncher } from '@/components/forms/QuickTripLauncher';
 import { VehicleMedia } from '@/components/fleet/VehicleMedia';
 import { PackageHeaderVisual } from '@/components/packages/PackageHeaderVisual';
 import { ParallaxImageFrame, ScrollReveal } from '@/components/motion/ScrollPrimitives';
-import { buildWhatsAppUrl } from '@/lib/utils/whatsapp';
+import { buildWhatsAppUrl, resolveGoogleReviewUrl } from '@/lib/utils/whatsapp';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 const COMPLEMENTARY_CORRIDORS = [
   {
@@ -66,20 +72,44 @@ export default async function HomePage() {
   ]);
 
   const { publicProfile, homepageHero, tripTypes } = settings;
+  const appUrl = getPublicEnv().NEXT_PUBLIC_APP_URL.replace(/\/+$/, '');
   const telHref = `tel:${publicProfile.phone.replace(/[^\d+]/g, '')}`;
   const waHref = buildWhatsAppUrl(publicProfile.whatsapp);
+  const reviewHref = resolveGoogleReviewUrl(publicProfile.googleReviewUrl);
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': ['TravelAgency', 'LocalBusiness'],
+    '@id': `${appUrl}/#organization`,
     name: publicProfile.businessName,
+    description: publicProfile.tagline,
+    url: appUrl,
+    image: `${appUrl}/images/og-crystal-tours.jpg`,
+    telephone: publicProfile.phone,
+    priceRange: 'INR',
+    sameAs: [reviewHref],
     address: {
       '@type': 'PostalAddress',
       streetAddress: publicProfile.address,
       addressLocality: 'Pune',
       addressRegion: 'Maharashtra',
+      postalCode: '411042',
       addressCountry: 'IN',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: publicProfile.officeLat,
+      longitude: publicProfile.officeLng,
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59',
+      },
+    ],
+    areaServed: ['Pune', 'Mumbai', 'Lonavala', 'Mahabaleshwar', 'Shirdi', 'Nashik', 'Goa'],
   };
 
   return (
@@ -175,8 +205,13 @@ export default async function HomePage() {
               <div className="h-[190px] w-full overflow-hidden sm:h-[220px] lg:h-[210px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/hero-deccan.png"
+                  src="/images/hero-deccan.webp"
                   alt="Executive sedan travelling along the golden-hour Sahyadri expressway near Pune"
+                  width={1376}
+                  height={768}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
                   data-parallax-target
                   className="h-full w-full object-cover object-center will-change-transform"
                 />

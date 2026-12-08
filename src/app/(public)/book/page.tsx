@@ -6,9 +6,10 @@ import { BookingRequestForm } from '@/components/forms/BookingRequestForm';
 import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 
 export const metadata: Metadata = {
-  title: 'Book a Ride | Crystal Tours & Travels',
+  title: 'Book a Ride',
   description:
-    'Submit a cab or travel booking request with route preview. Manually verified and confirmed by our team.',
+    'Submit a cab or outstation travel request from Pune with route preview and direct INR confirmation.',
+  alternates: { canonical: '/book' },
 };
 
 interface BookPageProps {
