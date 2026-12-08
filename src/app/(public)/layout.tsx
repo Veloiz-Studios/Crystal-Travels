@@ -4,6 +4,7 @@ import { getPublicSiteSettings } from '@/modules/settings/service';
 import { DemoBanner } from '@/components/layout/DemoBanner';
 import { PublicHeader } from '@/components/layout/PublicHeader';
 import { PublicFooter } from '@/components/layout/PublicFooter';
+import { FloatingQuickActions } from '@/components/layout/FloatingQuickActions';
 import { MotionProvider, SmoothPageShell } from '@/components/motion/MotionProvider';
 
 export default async function PublicLayout({
@@ -41,6 +42,10 @@ export default async function PublicLayout({
           <SmoothPageShell>{children}</SmoothPageShell>
         </main>
         <PublicFooter profile={settings.publicProfile} />
+        <FloatingQuickActions
+          whatsapp={settings.publicProfile.whatsapp}
+          googleReviewUrl={settings.publicProfile.googleReviewUrl}
+        />
       </div>
     </MotionProvider>
   );

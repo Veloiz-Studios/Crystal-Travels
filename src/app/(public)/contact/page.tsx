@@ -4,6 +4,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { OfficeLocationMap } from '@/components/maps/OfficeLocationMap';
 import { ContactEnquiryForm } from '@/components/forms/ContactEnquiryForm';
 import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
+import { buildWhatsAppUrl } from '@/lib/utils/whatsapp';
 
 export const metadata: Metadata = {
   title: 'Contact Us | Crystal Tours & Travels',
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default async function ContactPage() {
   const { publicProfile } = await getPublicSiteSettings();
   const telHref = `tel:${publicProfile.phone.replace(/[^\d+]/g, '')}`;
-  const waHref = `https://wa.me/${publicProfile.whatsapp.replace(/\D/g, '')}`;
+  const waHref = buildWhatsAppUrl(publicProfile.whatsapp);
 
   return (
     <div>

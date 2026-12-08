@@ -11,6 +11,7 @@ export const publicProfileSchema = z.object({
   whatsapp: z.string(),
   email: z.string().optional(),
   hours: z.string(),
+  googleReviewUrl: z.string().optional(),
 });
 
 export const brandTokensSchema = z.object({
