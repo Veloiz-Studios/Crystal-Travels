@@ -1,7 +1,10 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { AppError } from '@/lib/errors';
+import { assertRateLimit, getClientIp } from '@/integrations/rate-limit';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { logAdminAction } from '@/modules/audit/service';
 
@@ -25,6 +28,18 @@ export async function adminLoginAction(
 
   if (!parsed.success) {
     return { error: 'Enter a valid email and password.' };
+  }
+
+  try {
+    const reqHeaders = await headers();
+    const clientIp = getClientIp(reqHeaders);
+    await assertRateLimit(`login:ip:${clientIp}`, 15, 15 * 60 * 1000);
+    await assertRateLimit(`login:email:${parsed.data.email.toLowerCase()}`, 8, 15 * 60 * 1000);
+  } catch (err) {
+    if (err instanceof AppError) {
+      return { error: err.safeMessage };
+    }
+    return { error: 'Too many login attempts. Please try again shortly.' };
   }
 
   const supabase = await createSupabaseServerClient();

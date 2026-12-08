@@ -5,8 +5,9 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 
 export const metadata: Metadata = {
-  title: 'Services | Crystal Tours & Travels',
-  description: 'Explore local, outstation, airport transfer, one-way, and round-trip cab services.',
+  title: 'Services',
+  description: 'Explore local, outstation, airport transfer, one-way, and round-trip cab services in Pune.',
+  alternates: { canonical: '/services' },
 };
 
 export default async function ServicesPage() {

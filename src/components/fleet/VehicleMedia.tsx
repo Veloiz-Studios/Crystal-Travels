@@ -134,6 +134,8 @@ export function VehicleMedia({ vehicle }: { vehicle: PublicVehicleItem }) {
         <img
           src={vehicle.photoUrl}
           alt={vehicle.name}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
         <span className="absolute left-3 top-3 rounded-sm border border-[#E5DFD0] bg-[#FAF8F3]/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#111827]">

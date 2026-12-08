@@ -90,6 +90,8 @@ export function GalleryGrid({ items }: GalleryGridProps) {
                     <img
                       src={item.imageUrl}
                       alt={item.caption ?? 'Crystal Tours & Travels photo'}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   ) : (

@@ -6,8 +6,9 @@ import { PackageHeaderVisual } from '@/components/packages/PackageHeaderVisual';
 import { ScrollReveal } from '@/components/motion/ScrollPrimitives';
 
 export const metadata: Metadata = {
-  title: 'Tour Packages & Destinations | Crystal Tours & Travels',
-  description: 'Explore regional destinations and configurable tour package enquiries.',
+  title: 'Tour Packages & Destinations',
+  description: 'Explore regional Maharashtra destinations, Sahyadri circuits, and tour package enquiries from Pune.',
+  alternates: { canonical: '/packages' },
 };
 
 export default async function PackagesPage() {
