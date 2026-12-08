@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nextCoreWebVitals,
   ...nextTypescript,
   {
-    ignores: ['.next/**', '.open-next/**', '.wrangler/**', 'node_modules/**'],
+    ignores: ['.next/**', '.open-next/**', '.wrangler/**', 'node_modules/**', 'worker-configuration.d.ts'],
   },
 ];
 
