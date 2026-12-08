@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Phone } from 'lucide-react';
 import { ScrollProgressRule } from '@/components/motion/ScrollPrimitives';
 
 interface PublicHeaderProps {
@@ -74,7 +73,7 @@ export function PublicHeader({ businessName, phone }: PublicHeaderProps) {
             />
           </span>
           <div className="min-w-0 leading-tight">
-            <span className="font-display block truncate text-[14px] tracking-tight text-[#111827] sm:text-xl">
+            <span className="font-display line-clamp-2 text-[14px] leading-[1.15] tracking-tight text-[#111827] sm:text-xl sm:leading-tight">
               {businessName}
             </span>
             <span className="hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-[#525866] sm:block">
@@ -132,13 +131,6 @@ export function PublicHeader({ businessName, phone }: PublicHeaderProps) {
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
-          <a
-            href={telHref}
-            aria-label={`Call ${phone}`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#E5DFD0] bg-white text-[#111827] transition hover:bg-[#F2EDE2]"
-          >
-            <Phone className="h-4 w-4 text-[var(--brand-accent-text)]" aria-hidden="true" />
-          </a>
           <Link
             href="/book"
             className="rounded-sm px-2.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-white sm:px-3"
