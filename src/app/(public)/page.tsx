@@ -9,6 +9,7 @@ import { QuickTripLauncher } from '@/components/forms/QuickTripLauncher';
 import { VehicleMedia } from '@/components/fleet/VehicleMedia';
 import { PackageHeaderVisual } from '@/components/packages/PackageHeaderVisual';
 import { ParallaxImageFrame, ScrollReveal } from '@/components/motion/ScrollPrimitives';
+import { buildWhatsAppUrl } from '@/lib/utils/whatsapp';
 
 const COMPLEMENTARY_CORRIDORS = [
   {
@@ -66,7 +67,7 @@ export default async function HomePage() {
 
   const { publicProfile, homepageHero, tripTypes } = settings;
   const telHref = `tel:${publicProfile.phone.replace(/[^\d+]/g, '')}`;
-  const waHref = `https://wa.me/${publicProfile.whatsapp.replace(/\D/g, '')}`;
+  const waHref = buildWhatsAppUrl(publicProfile.whatsapp);
 
   const jsonLd = {
     '@context': 'https://schema.org',

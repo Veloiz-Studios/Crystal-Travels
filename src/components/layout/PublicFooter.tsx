@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { PublicProfile } from '@/modules/settings/types';
+import { buildWhatsAppUrl } from '@/lib/utils/whatsapp';
 
 interface PublicFooterProps {
   profile: PublicProfile;
@@ -7,7 +8,7 @@ interface PublicFooterProps {
 
 export function PublicFooter({ profile }: PublicFooterProps) {
   const telHref = `tel:${profile.phone.replace(/[^\d+]/g, '')}`;
-  const waHref = `https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`;
+  const waHref = buildWhatsAppUrl(profile.whatsapp);
 
   return (
     <footer
@@ -146,7 +147,7 @@ export function PublicFooter({ profile }: PublicFooterProps) {
         </div>
       </div>
 
-      <div className="border-t border-white/10 px-4 py-5 text-xs text-slate-400 sm:px-6 lg:px-8">
+      <div className="border-t border-white/10 px-4 pb-28 pt-5 text-xs text-slate-400 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
           <span>
             &copy; {new Date().getFullYear()} {profile.businessName}. All rights reserved.

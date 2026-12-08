@@ -1,4 +1,5 @@
 import type { PublicSiteSettings } from './types';
+import { DEFAULT_GOOGLE_REVIEW_URL } from '@/lib/utils/whatsapp';
 
 export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
   publicProfile: {
@@ -12,6 +13,7 @@ export const DEFAULT_PUBLIC_SITE_SETTINGS: PublicSiteSettings = {
     whatsapp: '+91 98903 01338',
     email: '',
     hours: 'Open 24 Hours (Monday – Sunday)',
+    googleReviewUrl: DEFAULT_GOOGLE_REVIEW_URL,
   },
   brandTokens: {
     primaryColor: '#0c2d48',

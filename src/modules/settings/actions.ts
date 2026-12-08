@@ -25,6 +25,7 @@ export async function updatePublicProfileAction(
       whatsapp: String(formData.get('whatsapp') ?? ''),
       email: String(formData.get('email') ?? ''),
       hours: String(formData.get('hours') ?? ''),
+      googleReviewUrl: String(formData.get('googleReviewUrl') ?? '').trim() || undefined,
     });
 
     await updateBusinessSettingOwnerOnly('brand_tokens', {
