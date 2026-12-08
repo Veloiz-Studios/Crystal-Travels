@@ -41,15 +41,48 @@ function WhatsAppLogoMark() {
   );
 }
 
+function ArrowUpMark() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  );
+}
+
 export function FloatingQuickActions({
   whatsapp,
   googleReviewUrl,
 }: FloatingQuickActionsProps) {
   const pathname = usePathname();
   const [footerVisible, setFooterVisible] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   const waHref = buildWhatsAppUrl(whatsapp);
   const reviewHref = resolveGoogleReviewUrl(googleReviewUrl);
+
+  useEffect(() => {
+    function syncScrollTopState() {
+      setShowBackToTop(window.scrollY > 220);
+    }
+
+    syncScrollTopState();
+    window.addEventListener('scroll', syncScrollTopState, { passive: true });
+    window.addEventListener('resize', syncScrollTopState, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', syncScrollTopState);
+      window.removeEventListener('resize', syncScrollTopState);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
@@ -73,47 +106,84 @@ export function FloatingQuickActions({
     return () => observer.disconnect();
   }, [pathname]);
 
-  return (
-    <AnimatePresence>
-      {!footerVisible && (
-        <motion.aside
-          key="floating-quick-actions"
-          aria-label="Quick concierge actions"
-          initial={{ opacity: 0, y: 16, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 14, scale: 0.88 }}
-          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6"
-        >
-          <motion.a
-            href={reviewHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Google Review for Crystal Tours & Travels"
-            title="Google Review"
-            whileHover={{ scale: 1.08, y: -2 }}
-            whileTap={{ scale: 0.94 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E5DFD0] bg-white shadow-lg transition-shadow hover:shadow-xl sm:h-12 sm:w-12"
-          >
-            <GoogleLogoMark />
-          </motion.a>
+  function handleScrollTop() {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  }
 
-          <motion.a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp with Crystal Tours & Travels"
-            title="WhatsApp Dispatch"
+  if (footerVisible && !showBackToTop) {
+    return null;
+  }
+
+  return (
+    <aside
+      aria-label="Quick concierge actions"
+      className="pointer-events-none fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-6 sm:gap-3"
+    >
+      <AnimatePresence>
+        {showBackToTop && (
+          <motion.button
+            key="back-to-top-btn"
+            type="button"
+            onClick={handleScrollTop}
+            aria-label="Back to top"
+            title="Back to top"
+            initial={{ opacity: 0, y: 12, scale: 0.88 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.88 }}
             whileHover={{ scale: 1.08, y: -2 }}
             whileTap={{ scale: 0.94 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl ring-1 ring-black/5 transition-shadow hover:shadow-2xl"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#C87A19]/65 text-[#FAF8F3] shadow-lg ring-1 ring-white/15 transition-colors hover:border-[#F4B860] sm:h-11 sm:w-11"
+            style={{ backgroundColor: 'var(--brand-primary, #0B1F33)' }}
           >
-            <WhatsAppLogoMark />
-          </motion.a>
-        </motion.aside>
-      )}
-    </AnimatePresence>
+            <ArrowUpMark />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {!footerVisible && (
+          <motion.div
+            key="floating-brand-actions"
+            initial={{ opacity: 0, y: 16, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.88 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none flex flex-col items-end gap-2.5 sm:gap-3"
+          >
+            <motion.a
+              href={reviewHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Google Review for Crystal Tours & Travels"
+              title="Google Review"
+              whileHover={{ scale: 1.08, y: -2 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#E5DFD0] bg-white shadow-lg transition-shadow hover:shadow-xl sm:h-12 sm:w-12"
+            >
+              <GoogleLogoMark />
+            </motion.a>
+
+            <motion.a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp with Crystal Tours & Travels"
+              title="WhatsApp Dispatch"
+              whileHover={{ scale: 1.08, y: -2 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl ring-1 ring-black/5 transition-shadow hover:shadow-2xl"
+            >
+              <WhatsAppLogoMark />
+            </motion.a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </aside>
   );
 }

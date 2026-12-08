@@ -1,6 +1,7 @@
 'use client';
 
 import { type ReactNode, useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -126,48 +127,82 @@ export function ParallaxImageFrame({
 
 /**
  * Razor-thin scroll progress hairline anchored directly under the sticky header.
+ * Recalculates accurately across route changes, dynamic filtering, and window resizes.
  */
 export function ScrollProgressRule() {
+  const pathname = usePathname();
   const barRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
     const bar = barRef.current;
     if (!bar) return;
 
-    const mm = gsap.matchMedia();
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          bar,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: document.documentElement,
-              start: 'top top',
-              end: 'bottom bottom',
-              scrub: 0.15,
-            },
-          },
-        );
-      });
-
-      return () => ctx.revert();
+    const setProgress = gsap.quickTo(bar, 'scaleX', {
+      duration: prefersReduced ? 0 : 0.14,
+      ease: 'power2.out',
     });
 
-    return () => mm.revert();
-  }, []);
+    function updateProgress(immediate = false) {
+      if (!bar) return;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+      const ratio = maxScroll > 2 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+
+      if (immediate || prefersReduced) {
+        gsap.set(bar, { scaleX: ratio });
+      } else {
+        setProgress(ratio);
+      }
+    }
+
+    updateProgress(true);
+
+    const onScroll = () => updateProgress(false);
+    const onResize = () => updateProgress(true);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => updateProgress(false))
+        : null;
+    resizeObserver?.observe(document.documentElement);
+    if (document.body) {
+      resizeObserver?.observe(document.body);
+    }
+
+    const t1 = setTimeout(() => updateProgress(false), 150);
+    const t2 = setTimeout(() => updateProgress(false), 450);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      resizeObserver?.disconnect();
+      clearTimeout(t1);
+      clearTimeout(t2);
+      gsap.killTweensOf(bar);
+    };
+  }, [pathname]);
 
   return (
-    <div className="pointer-events-none h-[2px] w-full overflow-hidden bg-transparent">
+    <div
+      className="pointer-events-none h-[2.5px] w-full overflow-hidden bg-[#E5DFD0]/45"
+      aria-hidden="true"
+    >
       <div
         ref={barRef}
-        className="h-full w-full origin-left scale-x-0"
-        style={{ backgroundColor: 'var(--brand-accent, #C87A19)' }}
-        aria-hidden="true"
+        className="h-full w-full"
+        style={{
+          backgroundColor: 'var(--brand-accent, #C87A19)',
+          transformOrigin: 'left center',
+          transform: 'scaleX(0)',
+        }}
       />
     </div>
   );
