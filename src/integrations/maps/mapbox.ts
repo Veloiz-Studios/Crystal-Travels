@@ -11,6 +11,45 @@ import type {
 // Pune city center coordinates to bias local autocomplete suggestions
 const PUNE_PROXIMITY = '73.8567,18.5204';
 
+interface CacheEntry<T> {
+  value: T;
+  expiresAt: number;
+}
+
+class BoundedTtlCache<T> {
+  private readonly store = new Map<string, CacheEntry<T>>();
+
+  constructor(private readonly maxEntries = 500) {}
+
+  get(key: string): T | undefined {
+    const entry = this.store.get(key);
+    if (!entry) return undefined;
+    if (entry.expiresAt <= Date.now()) {
+      this.store.delete(key);
+      return undefined;
+    }
+    return entry.value;
+  }
+
+  set(key: string, value: T, ttlMs: number): void {
+    if (this.store.size >= this.maxEntries) {
+      const now = Date.now();
+      for (const [k, v] of this.store.entries()) {
+        if (v.expiresAt <= now) this.store.delete(k);
+      }
+      if (this.store.size >= this.maxEntries) {
+        const firstKey = this.store.keys().next().value;
+        if (firstKey) this.store.delete(firstKey);
+      }
+    }
+    this.store.set(key, { value, expiresAt: Date.now() + ttlMs });
+  }
+}
+
+const autocompleteCache = new BoundedTtlCache<PlaceSuggestion[]>(400);
+const geocodeCache = new BoundedTtlCache<GeocodedLocation>(400);
+const routeCache = new BoundedTtlCache<RoutePreview>(400);
+
 interface MapboxFeature {
   id?: string;
   properties?: {
@@ -34,7 +73,11 @@ export class MapboxMapProvider implements MapProvider {
 
   async autocomplete(query: string): Promise<PlaceSuggestion[]> {
     const trimmed = query.trim();
-    if (trimmed.length < 2) return [];
+    if (trimmed.length < 3) return [];
+
+    const cacheKey = trimmed.toLowerCase();
+    const cached = autocompleteCache.get(cacheKey);
+    if (cached) return cached;
 
     const url = new URL('https://api.mapbox.com/search/geocode/v6/forward');
     url.searchParams.set('q', trimmed);
@@ -52,7 +95,7 @@ export class MapboxMapProvider implements MapProvider {
       }
 
       const data = (await res.json()) as { features?: MapboxFeature[] };
-      return (data.features ?? []).flatMap((f): PlaceSuggestion[] => {
+      const results = (data.features ?? []).flatMap((f): PlaceSuggestion[] => {
         const label = f.properties?.full_address ?? f.properties?.name;
         const lng = f.properties?.coordinates?.longitude ?? f.geometry?.coordinates?.[0];
         const lat = f.properties?.coordinates?.latitude ?? f.geometry?.coordinates?.[1];
@@ -66,6 +109,11 @@ export class MapboxMapProvider implements MapProvider {
           },
         ];
       });
+
+      if (results.length > 0) {
+        autocompleteCache.set(cacheKey, results, 15 * 60 * 1000);
+      }
+      return results;
     } catch {
       logger.warn('maps.mapbox.autocomplete_failed', { provider: 'mapbox' });
       return [];
@@ -75,6 +123,10 @@ export class MapboxMapProvider implements MapProvider {
   async geocode(params: { placeId?: string; address?: string }): Promise<GeocodedLocation | null> {
     const query = params.address?.trim() ?? params.placeId?.trim();
     if (!query || query.length < 2) return null;
+
+    const cacheKey = query.toLowerCase();
+    const cached = geocodeCache.get(cacheKey);
+    if (cached) return cached;
 
     const url = new URL('https://api.mapbox.com/search/geocode/v6/forward');
     url.searchParams.set('q', query);
@@ -96,7 +148,9 @@ export class MapboxMapProvider implements MapProvider {
       const address = first.properties?.full_address ?? first.properties?.name ?? query;
 
       if (typeof lat !== 'number' || typeof lng !== 'number') return null;
-      return { address, lat, lng };
+      const result: GeocodedLocation = { address, lat, lng };
+      geocodeCache.set(cacheKey, result, 24 * 60 * 60 * 1000);
+      return result;
     } catch {
       logger.warn('maps.mapbox.geocode_failed', { provider: 'mapbox' });
       return null;
@@ -105,6 +159,10 @@ export class MapboxMapProvider implements MapProvider {
 
   async route(origin: Coordinates, destination: Coordinates): Promise<RoutePreview | null> {
     const coords = `${origin.lng},${origin.lat};${destination.lng},${destination.lat}`;
+    const cacheKey = `${origin.lat.toFixed(4)},${origin.lng.toFixed(4)}->${destination.lat.toFixed(4)},${destination.lng.toFixed(4)}`;
+    const cached = routeCache.get(cacheKey);
+    if (cached) return cached;
+
     const url = new URL(`https://api.mapbox.com/directions/v5/mapbox/driving/${coords}`);
     url.searchParams.set('geometries', 'geojson');
     url.searchParams.set('overview', 'simplified');
@@ -129,13 +187,15 @@ export class MapboxMapProvider implements MapProvider {
         return null;
       }
 
-      return {
+      const preview: RoutePreview = {
         distanceMeters: Math.round(best.distance),
         durationSeconds: Math.round(best.duration),
         geometryGeoJson: best.geometry ? JSON.stringify(best.geometry) : null,
         isEstimate: true,
         provider: this.name,
       };
+      routeCache.set(cacheKey, preview, 60 * 60 * 1000);
+      return preview;
     } catch {
       logger.warn('maps.mapbox.route_failed', { provider: 'mapbox' });
       return null;
