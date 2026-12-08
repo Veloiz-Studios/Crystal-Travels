@@ -26,6 +26,7 @@ export function LocationAutocompleteInput({
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const skipFetchRef = useRef(false);
+  const queryCacheRef = useRef<Map<string, PlaceSuggestion[]>>(new Map());
 
   useEffect(() => {
     if (skipFetchRef.current) {
@@ -34,7 +35,15 @@ export function LocationAutocompleteInput({
     }
 
     const trimmed = value.trim();
-    if (trimmed.length < 2) {
+    if (trimmed.length < 3) {
+      return;
+    }
+
+    const cacheKey = trimmed.toLowerCase();
+    const cached = queryCacheRef.current.get(cacheKey);
+    if (cached) {
+      setSuggestions(cached);
+      setOpen(cached.length > 0);
       return;
     }
 
@@ -47,14 +56,19 @@ export function LocationAutocompleteInput({
         });
         if (!res.ok) return;
         const data = (await res.json()) as { suggestions?: PlaceSuggestion[] };
-        setSuggestions(data.suggestions ?? []);
-        setOpen((data.suggestions?.length ?? 0) > 0);
+        const items = data.suggestions ?? [];
+        if (queryCacheRef.current.size > 50) {
+          queryCacheRef.current.clear();
+        }
+        queryCacheRef.current.set(cacheKey, items);
+        setSuggestions(items);
+        setOpen(items.length > 0);
       } catch {
         // Non-blocking: user can still submit typed address
       } finally {
         setLoading(false);
       }
-    }, 280);
+    }, 380);
 
     return () => {
       clearTimeout(timer);

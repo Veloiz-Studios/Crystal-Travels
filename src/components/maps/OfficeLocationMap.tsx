@@ -15,19 +15,17 @@ export function OfficeLocationMap({
   lng,
   isPlaceholder,
 }: OfficeLocationMapProps) {
-  const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_PUBLIC_TOKEN;
+  const hasMapboxPublicToken = Boolean(process.env.NEXT_PUBLIC_MAPBOX_PUBLIC_TOKEN);
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}`;
-  const staticMapUrl = mapboxToken
-    ? `https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/pin-l-car+C87A19(${lng},${lat})/${lng},${lat},16,0/900x460@2x?access_token=${encodeURIComponent(mapboxToken)}`
-    : null;
 
   return (
     <div className="min-w-0 overflow-hidden border border-[#E5DFD0] bg-white">
-      {staticMapUrl ? (
+      {hasMapboxPublicToken ? (
         <div className="relative aspect-[16/9] w-full bg-[#F2EDE2]">
+          {/* Cached server proxy avoids repeat direct Static Images API charges */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={staticMapUrl}
+            src="/api/maps/office-static"
             alt={`Map pin for ${businessName}`}
             loading="lazy"
             decoding="async"

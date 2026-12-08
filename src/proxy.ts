@@ -88,10 +88,13 @@ export function proxy(request: NextRequest) {
     response.headers.set('X-Content-Type-Options', 'nosniff');
   }
 
-  if (pathname.startsWith('/admin') || !pathname.startsWith('/api/public/')) {
-    if (pathname.startsWith('/admin') || pathname.startsWith('/api/')) {
-      response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
-    }
+  if (
+    pathname.startsWith('/admin') ||
+    (pathname.startsWith('/api/') &&
+      !pathname.startsWith('/api/public/') &&
+      pathname !== '/api/maps/office-static')
+  ) {
+    response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
   }
 
   return response;

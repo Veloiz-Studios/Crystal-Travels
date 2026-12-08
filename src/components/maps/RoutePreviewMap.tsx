@@ -39,21 +39,118 @@ export function RoutePreviewMap({
   routeUnavailable,
 }: RoutePreviewMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapInstanceRef = useRef<import('mapbox-gl').Map | null>(null);
+  const mapLoadedRef = useRef(false);
+  const pickupMarkerRef = useRef<import('mapbox-gl').Marker | null>(null);
+  const destMarkerRef = useRef<import('mapbox-gl').Marker | null>(null);
+  const latestDataRef = useRef({ pickupCoords, destCoords, geometryGeoJson });
+
   const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_PUBLIC_TOKEN;
+  const hasAnyCoordinates = Boolean(pickupCoords || destCoords);
+  const shouldRenderInteractiveMap = Boolean(mapboxToken && hasAnyCoordinates);
 
   useEffect(() => {
-    if (!mapboxToken || !mapContainerRef.current) return;
+    latestDataRef.current = { pickupCoords, destCoords, geometryGeoJson };
+  }, [pickupCoords, destCoords, geometryGeoJson]);
+
+  // Helper to update markers, route GeoJSON source, and viewport bounds on the existing map instance
+  const syncOverlays = useRef(async () => {
+    const map = mapInstanceRef.current;
+    if (!map || !mapLoadedRef.current) return;
+
+    const mapboxgl = (await import('mapbox-gl')).default;
+    const { pickupCoords: p, destCoords: d, geometryGeoJson: geo } = latestDataRef.current;
+
+    if (p) {
+      if (!pickupMarkerRef.current) {
+        pickupMarkerRef.current = new mapboxgl.Marker({ color: '#059669' })
+          .setLngLat([p.lng, p.lat])
+          .addTo(map);
+      } else {
+        pickupMarkerRef.current.setLngLat([p.lng, p.lat]);
+      }
+    } else if (pickupMarkerRef.current) {
+      pickupMarkerRef.current.remove();
+      pickupMarkerRef.current = null;
+    }
+
+    if (d) {
+      if (!destMarkerRef.current) {
+        destMarkerRef.current = new mapboxgl.Marker({ color: '#C87A19' })
+          .setLngLat([d.lng, d.lat])
+          .addTo(map);
+      } else {
+        destMarkerRef.current.setLngLat([d.lng, d.lat]);
+      }
+    } else if (destMarkerRef.current) {
+      destMarkerRef.current.remove();
+      destMarkerRef.current = null;
+    }
+
+    if (geo) {
+      try {
+        const parsed = JSON.parse(geo) as {
+          type: 'LineString';
+          coordinates: [number, number][];
+        };
+        const featureData = {
+          type: 'Feature' as const,
+          properties: {},
+          geometry: parsed,
+        };
+        const existingSource = map.getSource('route-preview') as
+          | import('mapbox-gl').GeoJSONSource
+          | undefined;
+        if (existingSource) {
+          existingSource.setData(featureData);
+        } else {
+          map.addSource('route-preview', { type: 'geojson', data: featureData });
+          map.addLayer({
+            id: 'route-preview-line',
+            type: 'line',
+            source: 'route-preview',
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: { 'line-color': '#0B1F33', 'line-width': 4, 'line-opacity': 0.85 },
+          });
+        }
+      } catch {
+        // Ignore malformed geometry
+      }
+    } else {
+      const existingSource = map.getSource('route-preview') as
+        | import('mapbox-gl').GeoJSONSource
+        | undefined;
+      if (existingSource) {
+        existingSource.setData({ type: 'FeatureCollection', features: [] });
+      }
+    }
+
+    if (p && d) {
+      const bounds = new mapboxgl.LngLatBounds([p.lng, p.lat], [p.lng, p.lat]);
+      bounds.extend([d.lng, d.lat]);
+      map.fitBounds(bounds, { padding: 48, maxZoom: 14 });
+    } else if (p) {
+      map.easeTo({ center: [p.lng, p.lat], zoom: 12 });
+    } else if (d) {
+      map.easeTo({ center: [d.lng, d.lat], zoom: 12 });
+    }
+  });
+
+  // Mount Mapbox WebGL instance at most ONCE when coordinates first become available
+  useEffect(() => {
+    if (!shouldRenderInteractiveMap || !mapboxToken || !mapContainerRef.current) return;
+    if (mapInstanceRef.current) return;
 
     let cancelled = false;
-    let mapInstance: import('mapbox-gl').Map | null = null;
 
-    async function mountMap() {
+    async function mountMapOnce() {
       const mapboxgl = (await import('mapbox-gl')).default;
-      if (cancelled || !mapContainerRef.current) return;
+      if (cancelled || !mapContainerRef.current || mapInstanceRef.current) return;
 
       mapboxgl.accessToken = mapboxToken ?? '';
-      const center: [number, number] = pickupCoords
-        ? [pickupCoords.lng, pickupCoords.lat]
+      const initial = latestDataRef.current.pickupCoords ?? latestDataRef.current.destCoords;
+      const center: [number, number] = initial
+        ? [initial.lng, initial.lat]
         : [73.8567, 18.5204];
 
       const map = new mapboxgl.Map({
@@ -62,71 +159,40 @@ export function RoutePreviewMap({
         center,
         zoom: 11,
       });
-      mapInstance = map;
+
+      mapInstanceRef.current = map;
 
       map.on('load', () => {
         if (cancelled) return;
-
-        if (pickupCoords) {
-          new mapboxgl.Marker({ color: '#059669' })
-            .setLngLat([pickupCoords.lng, pickupCoords.lat])
-            .addTo(map);
-        }
-
-        if (destCoords) {
-          new mapboxgl.Marker({ color: '#C87A19' })
-            .setLngLat([destCoords.lng, destCoords.lat])
-            .addTo(map);
-        }
-
-        if (geometryGeoJson) {
-          try {
-            const parsed = JSON.parse(geometryGeoJson) as {
-              type: 'LineString';
-              coordinates: [number, number][];
-            };
-            map.addSource('route-preview', {
-              type: 'geojson',
-              data: {
-                type: 'Feature',
-                properties: {},
-                geometry: parsed,
-              },
-            });
-            map.addLayer({
-              id: 'route-preview-line',
-              type: 'line',
-              source: 'route-preview',
-              layout: { 'line-join': 'round', 'line-cap': 'round' },
-              paint: { 'line-color': '#0B1F33', 'line-width': 4, 'line-opacity': 0.85 },
-            });
-          } catch {
-            // Ignore malformed geometry
-          }
-        }
-
-        if (pickupCoords && destCoords) {
-          const bounds = new mapboxgl.LngLatBounds(
-            [pickupCoords.lng, pickupCoords.lat],
-            [pickupCoords.lng, pickupCoords.lat],
-          );
-          bounds.extend([destCoords.lng, destCoords.lat]);
-          map.fitBounds(bounds, { padding: 48, maxZoom: 14 });
-        }
+        mapLoadedRef.current = true;
+        void syncOverlays.current();
       });
     }
 
-    void mountMap();
+    void mountMapOnce();
 
     return () => {
       cancelled = true;
-      mapInstance?.remove();
+      pickupMarkerRef.current?.remove();
+      destMarkerRef.current?.remove();
+      pickupMarkerRef.current = null;
+      destMarkerRef.current = null;
+      mapLoadedRef.current = false;
+      mapInstanceRef.current?.remove();
+      mapInstanceRef.current = null;
     };
-  }, [mapboxToken, pickupCoords, destCoords, geometryGeoJson]);
+  }, [shouldRenderInteractiveMap, mapboxToken]);
+
+  // Synchronize markers & route geometry in-place without destroying the Map instance
+  useEffect(() => {
+    if (shouldRenderInteractiveMap && mapLoadedRef.current) {
+      void syncOverlays.current();
+    }
+  }, [shouldRenderInteractiveMap, pickupCoords, destCoords, geometryGeoJson]);
 
   return (
     <div className="min-w-0 overflow-hidden border border-[#E5DFD0] bg-white">
-      {mapboxToken ? (
+      {shouldRenderInteractiveMap ? (
         <div
           ref={mapContainerRef}
           className="h-64 w-full max-w-full overflow-hidden bg-[#F2EDE2]"
@@ -146,7 +212,7 @@ export function RoutePreviewMap({
               Route Ledger
             </span>
             <span className="rounded-sm border border-[#E5DFD0] bg-[#FAF8F3] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
-              Mapbox Ready
+              {mapboxToken ? 'Interactive Map On Select' : 'Mapbox Ready'}
             </span>
           </div>
 
@@ -201,7 +267,7 @@ export function RoutePreviewMap({
           </p>
         ) : (
           <p className="text-[#525866]">
-            Select suggestions for both pickup and destination to preview estimated distance &amp;
+            Select suggestions for both pickup and destination to preview route map, distance &amp;
             travel time.
           </p>
         )}
